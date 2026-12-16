@@ -91,6 +91,111 @@ tr.brk td span.t{display:block;font-size:12px;font-weight:700;color:#2f6fd6;padd
 .showdtl .dtl{display:inline}
 .gloss{font-size:12px;color:#555;line-height:1.6;background:#f7f5fb;border-radius:6px;padding:6px 10px;margin:4px 0 6px;max-width:440px}
 .gloss b{color:#7b68b5}
+.ipbody{padding:10px 18px 18px;line-height:1.7}
+.ipbody p{margin:4px 0 10px}
+.iptop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 6px}
+.ipno{font-weight:800;font-size:17px}
+.ipq{font-weight:800;font-size:18px;color:#7b68b5}
+.ipops button,.ipact button{border:2px solid #7b68b5;background:#fff;color:#7b68b5;border-radius:18px;padding:5px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;touch-action:manipulation}
+.ipops button.on{background:#7b68b5;color:#fff}
+.ipact{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.ipact button.main{border-color:#e8452c;color:#e8452c;background:#fff5f3}
+.ipimgs{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.ipfig{text-align:left}
+.ipfig .cap{font-weight:800;margin-bottom:4px;width:159px;text-align:center}
+.ipwrap{display:flex;align-items:flex-start;gap:6px}
+.ipgrid{display:grid;grid-template-columns:repeat(4,38px);grid-auto-rows:38px;border:2px solid #555;background:#555;gap:1px}
+.ipgrid .px{border:0;padding:0;margin:0;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#bbb;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.ipgrid .px.k{background:#222;color:#666}
+.ipgrid .px.u{background:repeating-linear-gradient(45deg,#eee 0 6px,#f8f8f8 6px 12px);color:#aaa}
+.ipgrid button.px{cursor:pointer;touch-action:manipulation}
+.ipgrid .px.ng{outline:3px solid #e8452c;outline-offset:-3px}
+.ipgrid .px.ok{outline:3px solid #1b9e3e;outline-offset:-3px}
+.ipmaru{position:absolute;left:-9%;top:-9%;width:118%;height:118%;pointer-events:none;opacity:.9;animation:ipm .35s ease-out}
+@keyframes ipm{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:.9}}
+.ipbits{display:grid;grid-auto-rows:38px;gap:1px;padding-top:2px;font-family:Menlo,Consolas,monospace;font-weight:800;font-size:15px;letter-spacing:1px;color:#2f6fd6;text-align:left}
+.ipbits span{display:flex;align-items:center}
+.ipop{font-size:22px;font-weight:800;color:#7b68b5;align-self:flex-end;display:flex;align-items:center;height:var(--gh,159px)}
+.ipimgs{--gh:159px}
+@media(max-width:600px){.ipimgs{--gh:127px}}
+.ipmsg{font-weight:700;min-height:1.7em}
+.ipmsg .good{color:#1b9e3e}.ipmsg .bad{color:#e8452c}
+.iptt{border-collapse:collapse;margin:6px 0;font-size:14px}
+.iptt th,.iptt td{border:1px solid #888;padding:2px 10px;text-align:center}
+.iptt th{background:#e6d2ef}
+.sw{display:inline-block;width:13px;height:13px;border:1px solid #555;vertical-align:-2px;margin-right:3px}
+.sw.w{background:#fff}.sw.b{background:#222}
+@media(max-width:600px){.ipfig .cap{width:127px}.ipgrid{grid-template-columns:repeat(4,30px);grid-auto-rows:30px}.ipbits{grid-auto-rows:30px;font-size:13px}}
+summary .rb{position:relative;display:inline-block}
+summary .qbtn{flex:none;border:2px solid #2f6fd6;background:#fff;color:#2f6fd6;border-radius:14px;padding:2px 12px;font-size:13px;font-weight:800;line-height:1.4;cursor:pointer;font-family:inherit;touch-action:manipulation;white-space:nowrap}
+@media(max-width:600px){summary .qbtn{padding:1px 7px;font-size:12px;border-width:1.5px}}
+summary .qbtn.on{background:#2f6fd6;color:#fff}
+details.prsec[hidden]{display:none}
+@media(max-width:600px){summary .rt{font-size:9px;margin-bottom:-6px !important}}
+summary .rt{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:-4px;font-size:10px;line-height:1;font-weight:700;color:#7b68b5;letter-spacing:1px;white-space:nowrap}
+.p2circ{flex:1 1 420px;max-width:540px;min-width:280px;margin:4px 0 6px}
+.p2circ svg{display:block;width:100%;height:auto}
+.p2tbl{border-collapse:collapse;font-size:16px;margin:4px 0}
+.p2tbl th,.p2tbl td{border:1px solid #555;width:46px;height:36px;text-align:center;padding:0}
+.p2tbl th{background:#e6d2ef;font-size:14px}
+.p2tbl th.o{background:#f6d5d0}
+.p2tbl td.in{background:#fff;cursor:pointer}
+.p2tbl tr.sel td.in{background:#fff36b;font-weight:800}
+.p2tbl td.c{padding:0;background:#fff}
+.p2tbl td.c button{width:100%;height:100%;border:0;background:transparent;font:inherit;font-size:17px;font-weight:800;color:#333;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.p2tbl td.c button.u{color:#bbb;background:repeating-linear-gradient(45deg,#eee 0 6px,#f8f8f8 6px 12px)}
+.p2tbl td.c button.v1{color:#e8452c}
+.p2tbl td.c.ok{outline:3px solid #1b9e3e;outline-offset:-3px}
+.p2tbl td.c.ng{outline:3px solid #e8452c;outline-offset:-3px}
+.p2row{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-start}
+.p2tw{position:relative;display:inline-block}
+.p2tw .ipmaru{left:-8%;top:-8%;width:116%;height:116%}
+.p3tbl{border-collapse:collapse;font-size:18px;margin:4px 0}
+.p3tbl th,.p3tbl td{border:1px solid #555;min-width:0;width:50px;height:40px;text-align:center;padding:0;background:#fff}
+.p3tbl th{background:#e6d2ef;font-size:13px}
+.p3tbl th.co{background:#f6d5d0}
+.p3tbl td.lab{width:92px;font-weight:800;background:#f4eef8;font-size:15px}
+.p3tbl td.dec{width:64px;background:#e8f0fd;font-weight:800}
+.p3tbl td.no{border:none;background:transparent}
+.p3tbl tr.cy td.c button{font-size:14px;color:#e8452c}
+.p3tbl tr.cy td{height:32px}
+.p3tbl tr.sum td{border-top:3px solid #333}
+.p3tbl td.fix{font-weight:800}
+.p3tbl td.fix.v1{color:#e8452c}
+.p3tbl td.c{padding:0}
+.p3tbl td.c button{width:100%;height:100%;border:0;background:transparent;font:inherit;font-weight:800;color:#333;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.p3tbl td.c button.u{color:#bbb;background:repeating-linear-gradient(45deg,#eee 0 6px,#f8f8f8 6px 12px)}
+.p3tbl td.c button.v1{color:#e8452c}
+.p3tbl td.c.ok{outline:3px solid #1b9e3e;outline-offset:-3px}
+.p3tbl td.c.ng{outline:3px solid #e8452c;outline-offset:-3px}
+@media(max-width:600px){.p3tbl{font-size:16px}.p3tbl th,.p3tbl td{width:38px;height:36px}.p3tbl td.lab{width:56px;font-size:12px}.p3tbl td.dec{width:44px}.p3tbl th{font-size:11px}}
+.p3tag{font-size:12px;color:#2f6fd6;font-weight:800;height:20px}
+.p3tag td{border:none !important;background:transparent !important;height:20px !important}
+.hpsel{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:4px 0}
+.hpsel .bl{font-weight:800;color:#7b68b5;min-width:34px}
+.hpsel button{border:2px solid #7b68b5;background:#fff;color:#7b68b5;border-radius:6px;padding:4px 12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;touch-action:manipulation}
+.hpsel button.on{background:#7b68b5;color:#fff}
+.hpsel button.ok{background:#1b9e3e;border-color:#1b9e3e;color:#fff}
+.hpsel button.ng{background:#e8452c;border-color:#e8452c;color:#fff}
+.hpin{display:flex;align-items:center;gap:10px;margin:6px 0;font-weight:800}
+.hpin button{width:44px;height:40px;border:2px solid #d46a6a;background:#fde3e3;border-radius:6px;font-size:20px;font-weight:800;cursor:pointer;font-family:inherit;touch-action:manipulation}
+.hpin button.one{background:#e8452c;color:#fff;border-color:#e8452c}
+.hptbl td.bad{background:#fde3e3;color:#e8452c;font-weight:800}
+.hptbl td.good{background:#e3f6e8;color:#1b9e3e;font-weight:800}
+.xptbl td.c button{font-size:18px}
+@media(max-width:600px){.xptbl td.lab{white-space:nowrap;font-size:11px;width:58px}.xptbl th{font-size:9px}.xptbl th,.xptbl td{width:32px}}
+.fpans{border-collapse:collapse;margin:6px 0}
+.fpans th,.fpans td{border:1px solid #555;min-width:0;width:56px;height:38px;text-align:center;padding:0;background:#fff}
+.fpans th{background:#f6d5d0;font-size:14px}
+.fpans th.i{background:#e6d2ef}
+.fpans td.fix{font-weight:800}
+.fpans td.c button{width:100%;height:100%;border:0;background:transparent;font:inherit;font-size:18px;font-weight:800;color:#333;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.fpans td.c button.u{color:#bbb;background:repeating-linear-gradient(45deg,#eee 0 6px,#f8f8f8 6px 12px)}
+.fpans td.c button.v1,.fpans td.fix.v1{color:#e8452c}
+.fpans td.c.ok{outline:3px solid #1b9e3e;outline-offset:-3px}
+.fpans td.c.ng{outline:3px solid #e8452c;outline-offset:-3px}
+.sep{height:0;margin:-8px 0 6px;border-top:2px solid #e03030}
+.sep.dash{border-top:none;height:2px;background:repeating-linear-gradient(90deg,#e03030 0 18px,transparent 18px 28px)}
 </style>
 </head>
 <body>
@@ -449,6 +554,12 @@ function gateSVG(type,s,out){
 
 /* ---------- 見出しアイコン ---------- */
 const ICONS = {
+  xp:`<svg width="56" height="32" viewBox="0 0 56 32"><g font-family="Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#444"><text x="10" y="10">1010</text><text x="2" y="20">⊕1100</text></g><path d="M2 23H40" stroke="#444" stroke-width="1.5"/><text x="10" y="31" font-family="Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#e8452c">0110</text></svg>`,
+  fp:`<svg width="56" height="32" viewBox="0 0 56 32"><g fill="none" stroke="#444" stroke-width="1.6"><path d="M0 6H6M0 12H6M0 27H24M18 6H24M18 12H21V21H40M36 9H56M36 20H40"/><rect x="6" y="2" width="12" height="14" fill="#fff"/><rect x="24" y="3" width="12" height="26" fill="#fff"/><path d="M40 17Q44 21 40 25Q50 25 54 21Q50 17 40 17Z" fill="#fff"/></g></svg>`,
+  hp:`<svg width="56" height="32" viewBox="0 0 56 32"><g fill="none" stroke="#444" stroke-width="1.8"><path d="M0 9H14M0 23H14M42 16H56"/><rect x="14" y="3" width="28" height="26" rx="3" fill="#fff" stroke="#7b68b5" stroke-dasharray="4 3"/></g><text x="28" y="22" text-anchor="middle" font-size="16" font-weight="800" fill="#7b68b5">?</text></svg>`,
+  p3:`<svg width="56" height="32" viewBox="0 0 56 32"><g font-family="Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#444"><text x="14" y="10">0101</text><text x="6" y="20">+0011</text></g><path d="M6 23H44" stroke="#444" stroke-width="1.5"/><text x="14" y="31" font-family="Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#e8452c">1000</text></svg>`,
+  p2:`<svg width="56" height="32" viewBox="0 0 56 32"><g fill="none" stroke="#444" stroke-width="1.8"><path d="M0 6H8M0 26H8M22 8H30V13H34M22 24H30V19H34M48 16H56"/><path d="M8 1H14A7 7 0 0 1 14 15H8Z" fill="#fff"/><path d="M8 18L20 24L8 30Z" fill="#fff"/><path d="M32 8Q37 16 32 24Q44 24 48 16Q44 8 32 8Z" fill="#fff"/></g></svg>`,
+  img:`<svg width="56" height="32" viewBox="0 0 56 32"><g stroke="#444" stroke-width="1.5"><rect x="14" y="2" width="14" height="14" fill="#fff"/><rect x="28" y="2" width="14" height="14" fill="#222"/><rect x="14" y="16" width="14" height="14" fill="#222"/><rect x="28" y="16" width="14" height="14" fill="#fff"/></g></svg>`,
   and:`<svg width="56" height="32" viewBox="0 0 56 32"><g fill="none" stroke="#444" stroke-width="2.2"><path d="M0 10H14M0 22H14M42 16H56"/><path d="M14 3H28A13 13 0 0 1 28 29H14Z" fill="#fff"/></g></svg>`,
   or:`<svg width="56" height="32" viewBox="0 0 56 32"><g fill="none" stroke="#444" stroke-width="2.2"><path d="M0 10H16M0 22H16M44 16H56"/><path d="M12 3Q20 16 12 29Q32 29 44 16Q32 3 12 3Z" fill="#fff"/></g></svg>`,
   not:`<svg width="56" height="32" viewBox="0 0 56 32"><g fill="none" stroke="#444" stroke-width="2.2"><path d="M0 16H14M46 16H56"/><path d="M14 4L38 16L14 28Z" fill="#fff"/><circle cx="42" cy="16" r="3.5" fill="#fff"/></g></svg>`,
@@ -467,13 +578,13 @@ const ICONS = {
 
 /* ---------- 回路の定義 ---------- */
 const SECTIONS = [
-  {id:'and', detail:true, title:'論理積回路(AND 回路)', tname:'AND 回路', inputs:['A','B'], outputs:['L'],
+  {id:'and', detail:true, title:'論理積回路(AND <span class="rb">回路<span class="rt">ゲート</span></span>)', tname:'AND 回路', inputs:['A','B'], outputs:['L'],
    f:s=>({L:s.A&s.B}), circuit:andCircuit, ctitle:'スイッチ回路（直列）',
    desc:'二つの入力と一つの出力をもつ回路で，二つの入力がともに1のときだけ，出力が1になる回路。<span class="dtl"><br><span style="font-size:13px;color:#555">例（電池3V・ランプ20Ω）：A・Bの両方がONのときだけ回路がつながり，ランプに3V，電流0.15Aが流れる。どちらかがOFFなら電流は0A。</span></span>'},
-  {id:'or', detail:true, title:'論理和回路(OR 回路)', tname:'OR 回路', inputs:['A','B'], outputs:['L'],
+  {id:'or', detail:true, title:'論理和回路(OR <span class="rb">回路<span class="rt">ゲート</span></span>)', tname:'OR 回路', inputs:['A','B'], outputs:['L'],
    f:s=>({L:s.A|s.B}), circuit:orCircuit, ctitle:'スイッチ回路（並列）',
    desc:'二つの入力と一つの出力をもつ回路で，入力の少なくとも一方が1のとき，出力が1になる回路。<span class="dtl"><br><span style="font-size:13px;color:#555">例（電池3V・ランプ20Ω）：AかBのどちらかがONなら回路がつながり，ランプに3V，電流0.15Aが流れる。両方OFFなら電流は0A。</span></span>'},
-  {id:'not', detail:true, title:'否定回路(NOT 回路)', tname:'NOT 回路', inputs:['A'], outputs:['L'],
+  {id:'not', detail:true, title:'否定回路(NOT <span class="rb">回路<span class="rt">ゲート</span></span>)', tname:'NOT 回路', inputs:['A'], outputs:['L'],
    f:s=>({L:1-s.A}), circuit:notCircuit, ctitle:'スイッチ回路',
    desc:'一つの入力と一つの出力をもつ回路で，入力が0のとき出力が1，入力が1のとき出力が0になる回路。入力を反転させる。<span class="dtl"><br><span style="font-size:13px;color:#555">例（電池3V・抵抗10Ω・ランプ20Ω）：スイッチOFFでは電圧が抵抗に1V，ランプに2Vと分かれてランプが点く。スイッチONではランプの両はしがつながり，ランプの電圧が0Vになって消える（3Vはすべて抵抗にかかる）。スイッチAとランプLは並列なので，いつも同じ電圧（OFFのとき2V，ONのとき0V）になる。</span></span>'},
   {id:'half', gloss:['C', 'S'], title:'半加算回路①', tname:'半加算回路', inputs:['A','B'], outputs:['C','S'],
@@ -482,19 +593,19 @@ const SECTIONS = [
   {id:'hsub', gloss:['Bo', 'D'], title:'半減算回路', tname:'半減算回路', inputs:['A','B'], outputs:['Bo','D'],
    f:s=>({Bo:(1-s.A)&s.B, D:s.A^s.B}), circuit:hsubCircuit, ctitle:'内部の回路（論理回路の組み合わせ）',
    desc:'1桁の2進数で A − B のひき算をする回路。結果を，上の桁から借りたかどうかを表す Bo（借り，ボロー）と，差 D の二つの出力で表す。D は半加算回路の S と同じ回路でつくられ，Bo は A が0で B が1のときだけ1になる（A を NOT 回路で反転させ，B と AND をとる）。'},
-  {id:'xor', detail:true, title:'排他的論理和回路(XOR 回路)', tname:'XOR 回路', inputs:['A','B'], outputs:['L'],
+  {id:'xor', detail:true, title:'排他的論理和回路(XOR <span class="rb">回路<span class="rt">ゲート</span></span>)', tname:'XOR 回路', inputs:['A','B'], outputs:['L'],
    f:s=>({L:s.A^s.B}), circuit:xorCircuit, ctitle:'スイッチ回路（切り替えスイッチ2個）',
    desc:'二つの入力と一つの出力をもつ回路で，二つの入力が異なるときだけ，出力が1になる回路。切り替えスイッチを交差した配線でつなぐと，A と B の位置が異なるときだけランプが点灯する。<span class="dtl"><br><span style="font-size:13px;color:#555">例（電池3V・ランプ20Ω）：AとBの切り替えスイッチが違う位置のときだけ回路がつながり，ランプに3V，電流0.15Aが流れる。</span></span>'},
   {id:'half2', gloss:['C', 'S'], title:'半加算回路②（XOR 回路を使用）', tname:'半加算回路', inputs:['A','B'], outputs:['C','S'],
    f:s=>({C:s.A&s.B, S:s.A^s.B}), circuit:half2Circuit, ctitle:'内部の回路（AND 回路と XOR 回路）',
    desc:'XOR 回路を使うと，半加算回路を AND 回路と XOR 回路の二つだけでつくることができる。1の位 S は A と B の XOR，桁上がり C は A と B の AND になる。真理値表は半加算回路①と同じ。'},
-  {id:'nand', detail:true, title:'否定論理積回路(NAND 回路)', tname:'NAND 回路', inputs:['A','B'], outputs:['L'],
+  {id:'nand', detail:true, title:'否定論理積回路(NAND <span class="rb">回路<span class="rt">ゲート</span></span>)', tname:'NAND 回路', inputs:['A','B'], outputs:['L'],
    f:s=>({L:1-(s.A&s.B)}), circuit:nandCircuit, ctitle:'スイッチ回路（直列スイッチをランプと並列に接続）',
    desc:'AND 回路の出力を NOT 回路で反転させた回路。二つの入力がともに1のときだけ，出力が0になる。<span class="dtl"><br><span style="font-size:13px;color:#555">例（電池3V・抵抗10Ω・ランプ20Ω）：A・Bの両方がONのときだけランプの両はしがつながり，ランプの電圧が0Vになって消える（3Vはすべて抵抗にかかる）。それ以外は抵抗1V・ランプ2Vで点く。</span></span>'},
-  {id:'nor', detail:true, title:'否定論理和回路(NOR 回路)', tname:'NOR 回路', inputs:['A','B'], outputs:['L'],
+  {id:'nor', detail:true, title:'否定論理和回路(NOR <span class="rb">回路<span class="rt">ゲート</span></span>)', tname:'NOR 回路', inputs:['A','B'], outputs:['L'],
    f:s=>({L:1-(s.A|s.B)}), circuit:norCircuit, ctitle:'スイッチ回路（並列スイッチをランプと並列に接続）',
    desc:'OR 回路の出力を NOT 回路で反転させた回路。二つの入力がともに0のときだけ，出力が1になる。<span class="dtl"><br><span style="font-size:13px;color:#555">例（電池3V・抵抗10Ω・ランプ20Ω）：AかBのどちらかがONなら，ランプの両はしがつながってランプの電圧が0Vになり消える。両方OFFのときだけ抵抗1V・ランプ2Vで点く。</span></span>'},
-  {id:'xnor', detail:true, title:'排他的論理否定和回路(XNOR 回路／同値回路)', tname:'XNOR 回路', inputs:['A','B'], outputs:['L'],
+  {id:'xnor', detail:true, title:'排他的論理否定和回路(XNOR <span class="rb">回路<span class="rt">ゲート</span></span>／同値回路)', tname:'XNOR 回路', inputs:['A','B'], outputs:['L'],
    f:s=>({L:1-(s.A^s.B)}), circuit:xnorCircuit, ctitle:'スイッチ回路（切り替えスイッチ2個）',
    desc:'XOR 回路の出力を反転させた回路。二つの入力が等しいとき，出力が1になる（同値回路）。切り替えスイッチをまっすぐな配線でつなぐと，A と B の位置が同じときにランプが点灯する（階段の照明と同じしくみ）。<span class="dtl"><br><span style="font-size:13px;color:#555">例（電池3V・ランプ20Ω）：AとBの切り替えスイッチが同じ位置のときだけ回路がつながり，ランプに3V，電流0.15Aが流れる。</span></span>'},
   {id:'full', gloss:['Ci', 'Co', 'C', 'S'], title:'全加算回路', tname:'全加算回路', inputs:['A','B','Ci'], outputs:['Co','S'],
@@ -503,6 +614,12 @@ const SECTIONS = [
   {id:'add4', title:'4ビット加算回路（全加算回路4個で足し算）', custom:true,
    inputs:['A0','A1','A2','A3','B0','B1','B2','B3'], outputs:[],
    desc:'全加算回路を4個横につないだ，4ビットの加算器。各桁の全加算回路から出た桁上がり Co が，一つ上の桁の Ci に入り，下の桁から順に伝わっていく。一番下の桁の Ci は0にしておく。4ビットで表せる数は 0〜15 で，答えが16以上になると一番上の桁から桁上がり Co が出る（オーバーフロー）。'},
+  {id:'img', practice:true, title:'白黒画像の AND・OR・NOT（画素ごとの論理演算）', inputs:[], outputs:[]},
+  {id:'p2', practice:true, title:'組み合わせ回路の出力を求めよう', inputs:[], outputs:[]},
+  {id:'p3', practice:true, title:'4ビットの足し算（桁上がりに注意）', inputs:[], outputs:[]},
+  {id:'xp', practice:true, title:'XOR でビットごとの計算（暗号化と復号）', inputs:[], outputs:[]},
+  {id:'fp', practice:true, title:'全加算回路の中の値を追おう', inputs:[], outputs:[]},
+  {id:'hp', practice:true, title:'半加算回路の穴埋め（□に入る回路は？）', inputs:[], outputs:[]},
   {id:'sub8', title:'8ビット減算回路（NOT回路と全加算回路8個で引き算）', embed:true, frame:'f_sub8', inputs:[], outputs:[]},
   {id:'addsub8', title:'8ビット加減算回路（XOR回路と全加算回路8個で足し算・引き算）', embed:true, frame:'f_addsub8', inputs:[], outputs:[]}
 ];
@@ -579,19 +696,29 @@ function add4Update(sec, root){
     (c[4] ? `<br><span class="warn">答えが16以上なので，4ビット（S3〜S0）では表しきれず，一番上の桁から桁上がり Co が出ました（オーバーフロー）。S3〜S0 だけを見ると ${R-16} になってしまいます。</span>` : '');
 }
 
+const ORDER=['and', 'or', 'not', 'img', 'half', 'hp', 'xor', 'xp', 'half2', 'p2', 'full', 'fp', 'add4', 'p3', 'nand', 'nor', 'xnor', 'hsub', 'sub8', 'addsub8'];
+SECTIONS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
+{ let n=0, k=0; SECTIONS.forEach(sec=>{ if(sec.practice){ sec.no=n; sec.title=`練習${++k}：`+sec.title; } else sec.no=++n; }); }
 SECTIONS.forEach(sec=>{ sec.state = {}; sec.inputs.forEach(k=>sec.state[k]=0); });
 
 function rows(n){ const r=[]; for(let i=0;i<(1<<n);i++) r.push([...Array(n)].map((_,j)=>(i>>(n-1-j))&1)); return r; }
 
+const PRACT = { not:'img', half:'hp', xor:'xp', half2:'p2', full:'fp', add4:'p3' };
+function qBtn(sec){ const id=PRACT[sec.id]; if(!id) return ''; const n=SECTIONS.find(x=>x.id===id).title.match(/練習\d+/)[0];
+  return `<button class="qbtn" data-q="${id}" aria-expanded="false" title="${n}を表示">問題</button>`; }
 function build(){
   const app = document.getElementById('app');
   app.innerHTML = SECTIONS.map((sec,i)=>{
     if(sec.embed) return `<details id="sec-${sec.id}">
-      <summary>${ICONS[sec.id]}<span>${sec.title}</span>
+      <summary>${ICONS[sec.id]}<span>${sec.no}. ${sec.title}</span>${qBtn(sec)}
         <span class="toggle"><span class="t">解説と回路を表示する</span><span class="chev">▼</span></span></summary>
       <div style="padding:8px 16px 16px"><iframe id="${sec.frame}" class="embframe" title="${sec.title}" style="width:100%;border:0;display:block;min-height:600px" scrolling="no"></iframe></div></details>`;
+    if(sec.practice) return `<details id="sec-${sec.id}" class="prsec" hidden>
+      <summary>${ICONS[sec.id]}<span style="color:#2f6fd6">${sec.title}</span>
+        <span class="toggle"><span class="t">練習問題を表示する</span><span class="chev">▼</span></span></summary>
+      ${PR[sec.id].html()}</details>`;
     if(sec.custom) return `<details id="sec-${sec.id}">
-      <summary>${ICONS[sec.id]}<span>${sec.title}</span>
+      <summary>${ICONS[sec.id]}<span>${sec.no}. ${sec.title}</span>${qBtn(sec)}
         <span class="toggle"><span class="t">解説と回路を表示する</span><span class="chev">▼</span></span></summary>
       ${add4Html(sec)}</details>`;
     const ins = sec.inputs, outs = sec.outputs;
@@ -612,7 +739,7 @@ function build(){
       return `${lab}<button class="btn" data-sec="${sec.id}" data-in="${k}" style="${left}top:${y-22}px" aria-label="入力${k}">0</button>`;
     }).join('');
     return `<details ${i===0?'open':''} id="sec-${sec.id}">
-      <summary>${ICONS[sec.id]}<span>${sec.title}</span>
+      <summary>${ICONS[sec.id]}<span>${sec.no}. ${sec.title}</span>${qBtn(sec)}
         <span class="toggle"><span class="t">解説とスイッチ回路を表示する</span><span class="chev">▼</span></span></summary>
       <div class="body">
         <div>
@@ -625,12 +752,16 @@ function build(){
       </div>
     </details>`;
   }).join('');
+  // 学習の目安の線（セクションの間隔は変えない）
+  const sep=(id,cls)=>{ const el=document.getElementById('sec-'+id); if(el) el.insertAdjacentHTML('afterend',`<div class="sep ${cls}" aria-hidden="true"></div>`); };
+  sep('hp','solid'); sep('p2','dash');
   SECTIONS.forEach(update);
 }
 
 function update(sec){
   const root = document.getElementById('sec-'+sec.id);
   if(sec.embed) return;
+  if(sec.practice) return PR[sec.id].update();
   if(sec.custom) return add4Update(sec, root);
   const s = sec.state, out = sec.f(s);
   root.querySelector('.circuit').innerHTML = sec.circuit(s);
@@ -649,6 +780,15 @@ function update(sec){
 }
 
 document.addEventListener('click', e=>{
+  const qb = e.target.closest('.qbtn');
+  if(qb){
+    e.preventDefault();
+    const pr=document.getElementById('sec-'+qb.dataset.q), show=pr.hidden;
+    pr.hidden=!show; pr.open=show; qb.classList.toggle('on',show); qb.setAttribute('aria-expanded',show);
+    qb.textContent = show ? '問題を閉じる' : '問題';
+    if(show) pr.scrollIntoView({behavior:'smooth',block:'nearest'});
+    return;
+  }
   const db = e.target.closest('.dbtn');
   if(db){
     const id=db.dataset.dtl, on=!DETAIL[id]; DETAIL[id]=on;
@@ -657,11 +797,611 @@ document.addEventListener('click', e=>{
     db.setAttribute('aria-pressed',on);
     update(SECTIONS.find(x=>x.id===id)); return;
   }
+  if(Object.values(PR).some(o=>o.click(e))) return;
   const b = e.target.closest('.btn'); if(!b) return;
   const sec = SECTIONS.find(x=>x.id===b.dataset.sec);
   sec.state[b.dataset.in] ^= 1;
   update(sec);
 });
+
+/* ---------- 練習：白黒画像の AND・OR・NOT ---------- */
+const IP_SET = [
+  {op:'AND', a:'1111100110011111', b:'0110011001100110'},
+  {op:'OR',  a:'1000010000100001', b:'0001001001001000'},
+  {op:'NOT', a:'1000110011101111', b:''},
+  {op:'AND', a:'1111111100000000', b:'1010101010101010'},
+  {op:'OR',  a:'1100110000000000', b:'0000000000110011'},
+  {op:'NOT', a:'0110100110010110', b:''}
+];
+const IP = { n:0, op:'AND', a:'', b:'', ans:[], checked:false, shown:false };
+const ipRand = ()=>[...Array(16)].map(()=>Math.random()<.5?'1':'0').join('');
+const ipCalc = (op,x,y)=> op==='AND' ? x&y : op==='OR' ? x|y : 1-x;
+function ipLoad(n, op){
+  IP.n = n;
+  if(n < IP_SET.length && !op){ const q=IP_SET[n]; IP.op=q.op; IP.a=q.a; IP.b=q.b; }
+  else { IP.op = op || ['AND','OR','NOT'][n%3]; IP.a=ipRand(); IP.b=IP.op==='NOT'?'':ipRand(); }
+  IP.ans = Array(16).fill(-1); IP.checked=false; IP.shown=false;
+}
+ipLoad(0);
+function imgHtml(){
+  return `<div class="ipbody">
+    <p>白黒画像の1つ1つの点（<b>画素</b>）を，<span class="sw w"></span><b>白＝1</b>，<span class="sw b"></span><b>黒＝0</b> の1ビットで表します。4×4の画像なら，横1行が<b>4ビット</b>になります。<br>
+    2つの画像の<b>同じ位置の画素どうし</b>を AND・OR で計算する（NOT は1つの画像の各画素を反転する）と，新しい画像ができます。</p>
+    <div class="iptop"><span class="ipno"></span><span class="ipq"></span></div>
+    <div class="ipops" style="margin:0 0 4px">問題選択：
+      <button data-ipop="AND">AND</button> <button data-ipop="OR">OR</button> <button data-ipop="NOT">NOT</button>
+    </div>
+    <p class="note" style="margin:0 0 12px;text-align:left">※ 答えの画像のマスを押すたびに <span class="sw w"></span>白(1) → <span class="sw b"></span>黒(0) と切りかわります。全部のマスを決めてから「答え合わせ」を押そう。</p>
+    <div class="ipimgs"></div>
+    <div class="ipact">
+      <button class="main" data-ip="check">答え合わせ</button>
+      <button data-ip="clear">やり直す</button>
+      <button data-ip="show">答えを見る</button>
+      <button data-ip="next">次の問題 ▶</button>
+    </div>
+    <div class="ipmsg"></div>
+    <div class="iptt"></div>
+  </div>`;
+}
+function ipGrid(bits, cls, interactive){
+  const cells = [...Array(16)].map((_,i)=>{
+    const v = bits[i], c = v===-1?'u':(v?'':'k');
+    let mark = '';
+    if(interactive && IP.checked && v!==-1) mark = (v===ipCalc(IP.op,+IP.a[i],IP.b?+IP.b[i]:0)) ? ' ok' : ' ng';
+    const txt = v===-1 ? '?' : v;
+    return interactive ? `<button class="px ${c}${mark}" data-ipx="${i}" aria-label="画素${i+1}">${txt}</button>` : `<div class="px ${c}">${txt}</div>`;
+  }).join('');
+  const rowsTxt = [0,1,2,3].map(r=>`<span>${bits.slice(r*4,r*4+4).map(v=>v===-1?'?':v).join('')}</span>`).join('');
+  const perfect = interactive && IP.checked && !IP.shown && bits.every((v,i)=>v===ipCalc(IP.op,+IP.a[i],IP.b?+IP.b[i]:0));
+  const maru = perfect ? `<svg class="ipmaru" viewBox="0 0 100 100" aria-label="正解"><path d="M50 8 C78 6 94 26 92 52 C90 80 66 94 44 92 C18 89 6 68 9 45 C12 22 32 9 58 11" fill="none" stroke="#e8452c" stroke-width="5" stroke-linecap="round"/></svg>` : '';
+  return `<div class="ipwrap"><div style="position:relative"><div class="ipgrid ${cls||''}">${cells}</div>${maru}</div><div class="ipbits">${rowsTxt}</div></div>`;
+}
+function imgUpdate(){
+  const root = document.getElementById('sec-img'); if(!root) return;
+  const A=[...IP.a].map(Number), B=[...IP.b].map(Number);
+  const q = IP.op==='NOT' ? 'NOT A の画像を作ろう' : `A ${IP.op} B の画像を作ろう`;
+  root.querySelector('.ipno').textContent = `問題 ${IP.n+1}`;
+  root.querySelector('.ipq').textContent = q;
+  const fig=(cap,html)=>`<div class="ipfig"><div class="cap">${cap}</div>${html}</div>`;
+  root.querySelector('.ipimgs').innerHTML = IP.op==='NOT'
+    ? `<span class="ipop">NOT</span>${fig('画像 A',ipGrid(A))}<span class="ipop">＝</span>${fig('答え',ipGrid(IP.ans,'',true))}`
+    : `${fig('画像 A',ipGrid(A))}<span class="ipop">${IP.op}</span>${fig('画像 B',ipGrid(B))}<span class="ipop">＝</span>${fig('答え',ipGrid(IP.ans,'',true))}`;
+  root.querySelectorAll('[data-ipop]').forEach(b=>b.classList.toggle('on', b.dataset.ipop===IP.op));
+  const W='<span class="sw w"></span>白(1)', K='<span class="sw b"></span>黒(0)', c=v=>v?W:K;
+  root.querySelector('.iptt').innerHTML = IP.op==='NOT'
+    ? `<table class="iptt"><caption style="font-weight:700;text-align:left">ヒント：NOT の真理値表</caption><tr><th>A</th><th>NOT A</th></tr>${[0,1].map(a=>`<tr><td>${c(a)}</td><td>${c(1-a)}</td></tr>`).join('')}</table>`
+    : `<table class="iptt"><caption style="font-weight:700;text-align:left">ヒント：${IP.op} の真理値表</caption><tr><th>A</th><th>B</th><th>A ${IP.op} B</th></tr>${[[0,0],[0,1],[1,0],[1,1]].map(([a,b])=>`<tr><td>${c(a)}</td><td>${c(b)}</td><td>${c(ipCalc(IP.op,a,b))}</td></tr>`).join('')}</table>`;
+  const msg = root.querySelector('.ipmsg');
+  if(IP.shown) msg.innerHTML = '正しい答えを表示しています。「次の問題」で続けよう。';
+  else if(IP.checked){
+    const blank = IP.ans.filter(v=>v===-1).length;
+    const ok = IP.ans.filter((v,i)=>v===ipCalc(IP.op,A[i],B[i]||0)).length;
+    msg.innerHTML = blank ? `<span class="bad">まだ決めていないマスが ${blank} 個あります。</span>`
+      : ok===16 ? `<span class="good">全問正解！ 16マスすべて正しくできました。</span>`
+      : `<span class="bad">16マス中 ${ok} マス正解。赤い枠のマスを見直そう（ヒントの真理値表で確認）。</span>`;
+  } else msg.innerHTML = '';
+}
+function imgClick(e){
+  const px = e.target.closest('[data-ipx]');
+  if(px){ const i=+px.dataset.ipx; IP.ans[i] = IP.ans[i]===1 ? 0 : 1; IP.checked=false; IP.shown=false; imgUpdate(); return true; }
+  const opb = e.target.closest('[data-ipop]');
+  if(opb){ ipLoad(IP.n+1, opb.dataset.ipop); imgUpdate(); return true; }
+  const b = e.target.closest('[data-ip]'); if(!b) return false;
+  const k = b.dataset.ip;
+  if(k==='check'){ IP.checked=true; IP.shown=false; }
+  else if(k==='clear'){ IP.ans=Array(16).fill(-1); IP.checked=false; IP.shown=false; }
+  else if(k==='show'){ IP.ans=[...Array(16)].map((_,i)=>ipCalc(IP.op,+IP.a[i],IP.b?+IP.b[i]:0)); IP.checked=true; IP.shown=true; }
+  else if(k==='next'){ ipLoad(IP.n+1); }
+  imgUpdate(); return true;
+}
+
+/* ---------- 練習2：組み合わせ回路の出力 ---------- */
+const P2_SET = [
+  {ins:['A','B'], g1:{t:'AND',a:'A',b:'B',y:62},  g2:{t:'NOT',a:'A',y:158}, f:'OR'},
+  {ins:['A','B'], g1:{t:'OR', a:'A',b:'B',y:62},  g2:{t:'AND',a:'A',b:'B',y:158}, f:'XOR'},
+  {ins:['A','B'], g1:{t:'NOT',a:'A',y:50},        g2:{t:'NOT',a:'B',y:170}, f:'OR'},
+  {ins:['A','B','C'], g1:{t:'AND',a:'A',b:'B',y:62}, g2:{t:'NOT',a:'C',y:180}, f:'OR'},
+  {ins:['A','B','C'], g1:{t:'XOR',a:'A',b:'B',y:62}, q:'C', f:'XOR'},
+  {ins:['A','B','C'], g1:{t:'OR', a:'A',b:'B',y:62}, g2:{t:'AND',a:'B',b:'C',y:158}, f:'AND'}
+];
+const P2 = { n:0, ans:{}, checked:false, shown:false, sel:0, names:false };
+const gOp = (t,a,b)=> t==='AND'?a&b : t==='OR'?a|b : t==='XOR'?a^b : 1-a;
+function p2Cols(q){ return q.g2 ? ['P','Q','L'] : ['P','L']; }
+function p2Vals(q, r){
+  const v={}; q.ins.forEach((k,j)=>v[k]=(r>>(q.ins.length-1-j))&1);
+  v.P=gOp(q.g1.t,v[q.g1.a],v[q.g1.b]);
+  v.Q= q.g2 ? gOp(q.g2.t,v[q.g2.a],v[q.g2.b]) : v[q.q];
+  v.L=gOp(q.f,v.P,v.Q); return v;
+}
+function p2Load(n){ P2.n=n; P2.ans={}; P2.checked=false; P2.shown=false; P2.sel=0; }
+function p2Html(){
+  return `<div class="ipbody">
+    <p>AND・OR・NOT・XOR を組み合わせた回路です。回路図を読んで，真理値表の <b>P・Q（途中の値）</b>と <b>出力 L</b> を求めよう。</p>
+    <div class="iptop"><span class="ipno p2no"></span><span class="ipq">回路図を見て，真理値表を完成させよう</span></div>
+    <div class="ipops" style="margin:0 0 4px">問題選択：${P2_SET.map((_,i)=>`<button data-p2n="${i}">問題${i+1}</button>`).join(' ')}</div>
+    <p class="note" style="margin:0 0 12px;text-align:left">※ 表の P・Q・L のマスを押すたびに 1 → 0 と切りかわります。入力（A・B・C）のマスを押すと，その行の入力が回路図に表示されます。</p>
+    <div class="p2row">
+      <div class="p2circ"></div>
+      <div><div class="p2tw"></div></div>
+    </div>
+    <div class="ipact">
+      <button class="main" data-p2="check">答え合わせ</button>
+      <button data-p2="clear">やり直す</button>
+      <button data-p2="show">答えを見る</button>
+      <button data-p2="names">ヒント：回路の名前を表示</button>
+      <button data-p2="next">次の問題 ▶</button>
+    </div>
+    <div class="ipmsg p2msg"></div>
+  </div>`;
+}
+function p2Gate(t,x,y,on,name){
+  const st=`fill="#fff" stroke="#333" stroke-width="2.5"`;
+  const out=(x2)=>`<line x1="${x2}" y1="${y}" x2="${x+62}" y2="${y}" stroke="${on===1?'#e8452c':'#444'}" stroke-width="${on===1?4:3}"/>`;
+  let h='';
+  if(t==='AND') h=`<path d="M${x} ${y-24}H${x+30}A24 24 0 0 1 ${x+30} ${y+24}H${x}Z" ${st}/>`+out(x+54);
+  else if(t==='OR'||t==='XOR') h=(t==='XOR'?`<path d="M${x-10} ${y-24}Q${x+6} ${y} ${x-10} ${y+24}" fill="none" stroke="#333" stroke-width="2.5"/>`:'')+`<path d="M${x-4} ${y-24}Q${x+12} ${y} ${x-4} ${y+24}Q${x+36} ${y+24} ${x+56} ${y}Q${x+36} ${y-24} ${x-4} ${y-24}Z" ${st}/>`+out(x+56);
+  else h=`<path d="M${x} ${y-20}L${x+42} ${y}L${x} ${y+20}Z" ${st}/><circle cx="${x+48}" cy="${y}" r="6" ${st}/>`+out(x+54);
+  if(name) h+=`<text x="${x+24}" y="${y+42}" text-anchor="middle" font-size="12" font-weight="700" fill="#7b68b5">${t}</text>`;
+  return h;
+}
+function p2Svg(q, v, reveal){
+  const n=q.ins.length, iy = n===2 ? {A:50,B:170} : {A:40,B:110,C:180};
+  const bx={A:70,B:96,C:122}, GX=190, FX=360;
+  const fy=(q.g1.y+(q.g2?q.g2.y:iy[q.q]))/2;
+  const col=(on)=>on===1?'#e8452c':'#444', sw=(on)=>on===1?4:3;
+  const pin=(g,k)=> g.t==='NOT' ? g.y : (k==='a'?g.y-12:g.y+12);
+  const gin=(g)=> g.t==='AND'||g.t==='NOT' ? GX : g.t==='OR' ? GX+5 : GX-4;
+  const fin = q.f==='AND' ? FX : q.f==='OR' ? FX+5 : FX-4;
+  // 入力の配線
+  const uses={}; q.ins.forEach(k=>uses[k]=[]);
+  [q.g1,q.g2].forEach(g=>{ if(!g) return; uses[g.a].push([pin(g,'a'),gin(g)]); if(g.t!=='NOT') uses[g.b].push([pin(g,'b'),gin(g)]); });
+  if(!q.g2) uses[q.q].push([fy+12,fin]);
+  let w='', dots='', lab='';
+  q.ins.forEach(k=>{
+    const y0=iy[k], x=bx[k], on=v[k], ys=[y0,...uses[k].map(u=>u[0])], lo=Math.min(...ys), hi=Math.max(...ys);
+    w+=`<line x1="34" y1="${y0}" x2="${x}" y2="${y0}" stroke="${col(on)}" stroke-width="${sw(on)}" stroke-linecap="round"/>`;
+    if(hi>lo) w+=`<line x1="${x}" y1="${lo}" x2="${x}" y2="${hi}" stroke="${col(on)}" stroke-width="${sw(on)}" stroke-linecap="round"/>`;
+    uses[k].forEach(([y,gx])=>{ w+=`<line x1="${x}" y1="${y}" x2="${gx}" y2="${y}" stroke="${col(on)}" stroke-width="${sw(on)}"/>`; });
+    [...new Set(ys)].forEach(y=>{ const cnt=(y===y0?1:0)+(uses[k].some(u=>u[0]===y)?1:0)+(y>lo?1:0)+(y<hi?1:0); if(cnt>=3) dots+=`<circle cx="${x}" cy="${y}" r="4.5" fill="${col(on)}"/>`; });
+    lab+=`<text x="8" y="${y0+6}" font-size="17" font-weight="800">${k}</text><text x="40" y="${y0-8}" font-size="14" font-weight="800" fill="${col(on)}">${on}</text>`;
+  });
+  const sh=(k)=> reveal ? v[k] : '?';
+  const vc=(k)=> reveal ? (v[k]?'#e8452c':'#333') : '#999';
+  // P・Q から最後の回路へ
+  const pOn = reveal ? v.P : -1, qOn = reveal ? v.Q : -1;
+  const mid=GX+62+40;
+  w+=`<polyline points="${GX+62},${q.g1.y} ${mid},${q.g1.y} ${mid},${fy-12} ${fin},${fy-12}" fill="none" stroke="${col(pOn)}" stroke-width="${sw(pOn)}"/>`;
+  lab+=`<text x="${GX+72}" y="${q.g1.y-8}" font-size="15" font-weight="800" fill="#2f6fd6">P</text><text x="${GX+86}" y="${q.g1.y-8}" font-size="14" font-weight="800" fill="${vc('P')}">${sh('P')}</text>`;
+  if(q.g2){
+    w+=`<polyline points="${GX+62},${q.g2.y} ${mid},${q.g2.y} ${mid},${fy+12} ${fin},${fy+12}" fill="none" stroke="${col(qOn)}" stroke-width="${sw(qOn)}"/>`;
+    lab+=`<text x="${GX+72}" y="${q.g2.y-8}" font-size="15" font-weight="800" fill="#2f6fd6">Q</text><text x="${GX+86}" y="${q.g2.y-8}" font-size="14" font-weight="800" fill="${vc('Q')}">${sh('Q')}</text>`;
+  } else {
+    lab+=`<text x="${FX-70}" y="${fy+34}" font-size="15" font-weight="800" fill="#2f6fd6">Q</text><text x="${FX-56}" y="${fy+34}" font-size="13" fill="#666">(＝${q.q})</text>`;
+  }
+  const lOn = reveal ? v.L : -1;
+  let g=p2Gate(q.g1.t,GX,q.g1.y,pOn,P2.names)+(q.g2?p2Gate(q.g2.t,GX,q.g2.y,qOn,P2.names):'')+p2Gate(q.f,FX,fy,lOn,P2.names);
+  lab+=`<text x="${FX+70}" y="${fy+6}" font-size="17" font-weight="800">L</text><text x="${FX+86}" y="${fy+6}" font-size="17" font-weight="800" fill="${vc('L')}">${sh('L')}</text>`;
+  return `<svg viewBox="0 0 470 ${n===2?215:215}">${w}${dots}${g}${lab}</svg>`;
+}
+function p2Update(){
+  const root=document.getElementById('sec-p2'); if(!root) return;
+  const q=P2_SET[P2.n], cols=p2Cols(q), nr=1<<q.ins.length;
+  root.querySelector('.p2no').textContent=`問題 ${P2.n+1}`;
+  root.querySelectorAll('[data-p2n]').forEach(b=>b.classList.toggle('on', +b.dataset.p2n===P2.n));
+  root.querySelector('[data-p2="names"]').classList.toggle('on', P2.names);
+  let total=0, ok=0, blank=0;
+  const rowsH=[...Array(nr)].map((_,r)=>{
+    const v=p2Vals(q,r);
+    return `<tr class="${r===P2.sel?'sel':''}">${q.ins.map(k=>`<td class="in" data-p2r="${r}">${v[k]}</td>`).join('')}${cols.map(c=>{
+      const a=P2.ans[r+c]; total++; if(a===undefined) blank++; else if(a===v[c]) ok++;
+      const mk = P2.checked && a!==undefined ? (a===v[c]?' ok':' ng') : '';
+      return `<td class="c${mk}"><button class="${a===undefined?'u':(a?'v1':'')}" data-p2c="${r}${c}" aria-label="${c}の${r+1}行目">${a===undefined?'?':a}</button></td>`;}).join('')}</tr>`;
+  }).join('');
+  const perfect = P2.checked && !P2.shown && ok===total;
+  root.querySelector('.p2tw').innerHTML = `<table class="p2tbl"><tr><th colspan="${q.ins.length}">入力</th><th class="o" colspan="${cols.length}">途中・出力</th></tr><tr>${q.ins.map(k=>`<th>${k}</th>`).join('')}${cols.map(c=>`<th class="o">${c}</th>`).join('')}</tr>${rowsH}</table>`
+    + (perfect ? `<svg class="ipmaru" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="正解"><path d="M50 8 C78 6 94 26 92 52 C90 80 66 94 44 92 C18 89 6 68 9 45 C12 22 32 9 58 11" fill="none" stroke="#e8452c" stroke-width="4" vector-effect="non-scaling-stroke" style="stroke-width:5px" stroke-linecap="round"/></svg>` : '');
+  root.querySelector('.p2circ').innerHTML = p2Svg(q, p2Vals(q,P2.sel), P2.shown||perfect);
+  const msg=root.querySelector('.p2msg');
+  if(P2.shown) msg.innerHTML='正しい答えを表示しています。入力のマスを押して，回路図で値の流れを確かめよう。';
+  else if(P2.checked) msg.innerHTML = blank ? `<span class="bad">まだ決めていないマスが ${blank} 個あります。</span>`
+    : ok===total ? `<span class="good">全問正解！ 入力のマスを押して，回路図で値の流れを確かめよう。</span>`
+    : `<span class="bad">${total}マス中 ${ok} マス正解。赤い枠のマスを見直そう。</span>`;
+  else msg.innerHTML='';
+}
+function p2Click(e){
+  const c=e.target.closest('[data-p2c]');
+  if(c){ const k=c.dataset.p2c; P2.ans[k] = P2.ans[k]===1 ? 0 : 1; P2.checked=false; P2.shown=false; p2Update(); return true; }
+  const r=e.target.closest('[data-p2r]');
+  if(r){ P2.sel=+r.dataset.p2r; p2Update(); return true; }
+  const nb=e.target.closest('[data-p2n]');
+  if(nb){ p2Load(+nb.dataset.p2n); p2Update(); return true; }
+  const b=e.target.closest('[data-p2]'); if(!b) return false;
+  const k=b.dataset.p2, q=P2_SET[P2.n];
+  if(k==='check'){ P2.checked=true; P2.shown=false; }
+  else if(k==='clear'){ P2.ans={}; P2.checked=false; P2.shown=false; }
+  else if(k==='show'){ for(let r=0;r<(1<<q.ins.length);r++){ const v=p2Vals(q,r); p2Cols(q).forEach(c=>P2.ans[r+c]=v[c]); } P2.checked=true; P2.shown=true; }
+  else if(k==='names'){ P2.names=!P2.names; }
+  else if(k==='next'){ p2Load((P2.n+1)%P2_SET.length); }
+  p2Update(); return true;
+}
+
+/* ---------- 練習3：4ビットの足し算 ---------- */
+const P3_SET = [[5,2],[3,1],[6,3],[7,7],[9,6],[12,5],[11,13],[15,1]];
+const P3 = { n:0, a:5, b:2, ans:{}, checked:false, shown:false };
+function p3Load(n){ P3.n=n; if(n<P3_SET.length){ [P3.a,P3.b]=P3_SET[n]; } else { P3.a=Math.floor(Math.random()*16); P3.b=Math.floor(Math.random()*16); } P3.ans={}; P3.checked=false; P3.shown=false; }
+function p3Calc(){
+  const a=[],b=[],s=[],c=[0];
+  for(let i=0;i<4;i++){ a[i]=(P3.a>>i)&1; b[i]=(P3.b>>i)&1; const t=a[i]+b[i]+c[i]; s[i]=t&1; c[i+1]=t>>1; }
+  const k={}; [1,2,3].forEach(i=>k['c'+i]=c[i]); k.co=c[4]; [0,1,2,3].forEach(i=>k['s'+i]=s[i]);
+  return {a,b,s,c,k};
+}
+function p3Html(){
+  return `<div class="ipbody">
+    <p>4ビットの2進数 A と B を足し算しよう。<br>1の位から順に計算し，<b>桁上がり</b>を一つ上の桁に送ります（全加算回路の Co → 次の桁の Ci）。<br>
+    答えが16以上になると，一番上の桁から <b>Co</b> が出ます（<b>オーバーフロー</b>）。</p>
+    <div class="iptop"><span class="ipno p3no"></span><span class="ipq p3q"></span></div>
+    <div class="ipops" style="margin:0 0 4px">問題選択：${P3_SET.map((_,i)=>`<button data-p3n="${i}">問題${i+1}</button>`).join(' ')} <button data-p3n="r">ランダム</button></div>
+    <p class="note" style="margin:0 0 12px;text-align:left">※ 「桁上がり」と「答え」の行のマスを押すたびに 1 → 0 と切りかわります。全部のマスを決めてから「答え合わせ」を押そう。</p>
+    <div class="p2tw p3tw"></div>
+    <div class="ipact">
+      <button class="main" data-p3="check">答え合わせ</button>
+      <button data-p3="clear">やり直す</button>
+      <button data-p3="show">答えを見る</button>
+      <button data-p3="next">次の問題 ▶</button>
+    </div>
+    <div class="ipmsg p3msg"></div>
+  </div>`;
+}
+function p3Update(){
+  const root=document.getElementById('sec-p3'); if(!root) return;
+  const d=p3Calc(), K=d.k;
+  root.querySelector('.p3no').textContent = P3.n<P3_SET.length ? `問題 ${P3.n+1}` : 'ランダム問題';
+  root.querySelector('.p3q').textContent = `${P3.a} ＋ ${P3.b} を2進数で計算しよう`;
+  root.querySelectorAll('[data-p3n]').forEach(b=>b.classList.toggle('on', b.dataset.p3n===(P3.n<P3_SET.length?String(P3.n):'r')));
+  let total=0, ok=0, blank=0;
+  const cell=(key)=>{ const a=P3.ans[key], v=K[key];
+    const mk = P3.checked && a!==undefined ? (a===v?' ok':' ng') : '';
+    return `<td class="c${mk}"><button class="${a===undefined?'u':(a?'v1':'')}" data-p3c="${key}" aria-label="${key}">${a===undefined?'?':a}</button></td>`; };
+  const fix=(v)=>`<td class="fix${v?' v1':''}">${v}</td>`;
+  const bin=(n)=>n.toString(2).padStart(4,'0');
+  ['c1','c2','c3','co','s0','s1','s2','s3'].forEach(key=>{ const v=P3.ans[key]; if(v===undefined) blank++; else if(v===K[key]) ok++; }); total=8;
+  const perfect = P3.checked && !P3.shown && blank===0 && ok===total;
+  const sumDec = (P3.shown||perfect) ? P3.a+P3.b : '?';
+  const rowsH =
+    `<tr><th></th><th class="co">16</th><th>8</th><th>4</th><th>2</th><th>1</th><th>10進数</th></tr>
+     <tr class="cy"><td class="lab" style="font-size:13px;color:#e8452c">桁上がり</td><td class="no"></td>${cell('c3')}${cell('c2')}${cell('c1')}<td class="no"></td><td class="no"></td></tr>
+     <tr><td class="lab">A</td><td class="no"></td>${[3,2,1,0].map(i=>fix(d.a[i])).join('')}<td class="dec">${P3.a}</td></tr>
+     <tr><td class="lab">＋ B</td><td class="no"></td>${[3,2,1,0].map(i=>fix(d.b[i])).join('')}<td class="dec">${P3.b}</td></tr>
+     <tr class="sum"><td class="lab" style="color:#e8452c">答え</td>${cell('co')}${cell('s3')}${cell('s2')}${cell('s1')}${cell('s0')}<td class="dec" style="color:${sumDec==='?'?'#aaa':'#e8452c'}">${sumDec}</td></tr>
+     <tr class="p3tag"><td></td><td>Co</td><td>S3</td><td>S2</td><td>S1</td><td>S0</td><td></td></tr>`;
+  root.querySelector('.p3tw').innerHTML = `<table class="p3tbl">${rowsH}</table>`
+    + (perfect ? `<svg class="ipmaru" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="正解"><path d="M50 8 C78 6 94 26 92 52 C90 80 66 94 44 92 C18 89 6 68 9 45 C12 22 32 9 58 11" fill="none" stroke="#e8452c" stroke-width="4" vector-effect="non-scaling-stroke" style="stroke-width:5px" stroke-linecap="round"/></svg>` : '');
+  const msg=root.querySelector('.p3msg'), sum=P3.a+P3.b;
+  const after = `${bin(P3.a)} ＋ ${bin(P3.b)} ＝ ${K.co?'<span style="color:#e8452c">1</span>':''}${[3,2,1,0].map(i=>d.s[i]).join('')}（10進数で ${P3.a} ＋ ${P3.b} ＝ ${sum}）`
+    + (K.co ? `<br><span class="bad">答えが16以上なので Co が1になりました（オーバーフロー）。S3〜S0 だけを見ると ${sum-16} になってしまいます。</span>` : '');
+  if(P3.shown) msg.innerHTML = '正しい答えを表示しています。<br>'+after;
+  else if(P3.checked) msg.innerHTML = blank ? `<span class="bad">まだ決めていないマスが ${blank} 個あります。</span>`
+    : perfect ? `<span class="good">全問正解！</span> ${after}`
+    : `<span class="bad">${total}マス中 ${ok} マス正解。赤い枠のマスを見直そう（1の位から順に，桁上がりも足す）。</span>`;
+  else msg.innerHTML='';
+}
+function p3Click(e){
+  const c=e.target.closest('[data-p3c]');
+  if(c){ const k=c.dataset.p3c; P3.ans[k] = P3.ans[k]===1 ? 0 : 1; P3.checked=false; P3.shown=false; p3Update(); return true; }
+  const nb=e.target.closest('[data-p3n]');
+  if(nb){ p3Load(nb.dataset.p3n==='r' ? P3_SET.length : +nb.dataset.p3n); p3Update(); return true; }
+  const b=e.target.closest('[data-p3]'); if(!b) return false;
+  const k=b.dataset.p3;
+  if(k==='check'){ P3.checked=true; P3.shown=false; }
+  else if(k==='clear'){ P3.ans={}; P3.checked=false; P3.shown=false; }
+  else if(k==='show'){ Object.assign(P3.ans, p3Calc().k); P3.checked=true; P3.shown=true; }
+  else if(k==='next'){ p3Load(P3.n+1); }
+  p3Update(); return true;
+}
+
+/* ---------- 練習2：半加算回路の穴埋め ---------- */
+const HP_T = {
+  h1:{ gates:[ {id:'or',t:'OR', x:200,y:70, ins:['A','B']}, {id:'c',t:'AND',x:200,y:190,ins:['A','B']},
+               {id:'n', t:'NOT',x:300,y:142,ins:['c']},    {id:'s',t:'AND',x:410,y:94, ins:['or','n']} ], name:'半加算回路①（OR・AND・NOT で作る）' },
+  h2:{ gates:[ {id:'s',t:'XOR',x:200,y:70, ins:['A','B']}, {id:'c',t:'AND',x:200,y:190,ins:['A','B']} ], name:'半加算回路②（XOR を使う）' }
+};
+const HP_SET = [
+  {tp:'h1', bl:['c']}, {tp:'h1', bl:['or']}, {tp:'h1', bl:['n']}, {tp:'h1', bl:['s']},
+  {tp:'h2', bl:['s']}, {tp:'h2', bl:['s','c']}, {tp:'h1', bl:['or','s']}, {tp:'h1', bl:['c','n']}
+];
+const HP = { n:0, sel:{}, A:0, B:0, checked:false, shown:false };
+const HP_KANA = ['ア','イ','ウ'];
+function hpLoad(n){ HP.n=n; HP.sel={}; HP.checked=false; HP.shown=false; HP.A=0; HP.B=0; }
+function hpType(q,g){ return q.bl.includes(g.id) ? HP.sel[g.id] : g.t; }
+function hpEval(q, A, B){
+  const v={A,B}, T=HP_T[q.tp];
+  T.gates.forEach(g=>{
+    const t=hpType(q,g), a=v[g.ins[0]], b=v[g.ins[1]];
+    const need2 = g.ins.length===2;
+    if(!t || a===undefined || (need2&&b===undefined) || (t==='NOT')===need2){ v[g.id]=undefined; return; }
+    v[g.id]=gOp(t,a,b);
+  });
+  return {C:v.c, S:v.s, v};
+}
+function hpHtml(){
+  return `<div class="ipbody">
+    <p>半加算回路の一部が <b style="color:#7b68b5">□</b> になっています。□に AND・OR・NOT・XOR のどれを入れると，正しい半加算回路（C は桁上がり，S は1の位）になるか考えよう。<br>
+    A・B のボタンで入力を変えると，選んだ回路で C・S がどうなるか確かめられます。</p>
+    <div class="iptop"><span class="ipno hpno"></span><span class="ipq hpq"></span></div>
+    <div class="ipops" style="margin:0 0 4px">問題選択：${HP_SET.map((_,i)=>`<button data-hpn="${i}">問題${i+1}</button>`).join(' ')}</div>
+    <p class="note" style="margin:0 0 12px;text-align:left">※ □（ア・イ）に入る回路をボタンで選ぼう。選ぶと回路図に記号が入ります。</p>
+    <div class="hpsels"></div>
+    <div class="p2row">
+      <div class="p2circ hpcirc"></div>
+      <div>
+        <div class="hpin">入力 A <button data-hpin="A">0</button> B <button data-hpin="B">0</button></div>
+        <div class="p2tw hptw"></div>
+      </div>
+    </div>
+    <div class="ipact">
+      <button class="main" data-hp="check">答え合わせ</button>
+      <button data-hp="clear">やり直す</button>
+      <button data-hp="show">答えを見る</button>
+      <button data-hp="next">次の問題 ▶</button>
+    </div>
+    <div class="ipmsg hpmsg"></div>
+  </div>`;
+}
+function hpSvg(q, ev){
+  const T=HP_T[q.tp], v=ev.v, G={}; T.gates.forEach(g=>G[g.id]=g);
+  const col=o=>o===1?'#e8452c':'#444', sw=o=>o===1?4:3;
+  const L=(pts,o)=>`<polyline points="${pts}" fill="none" stroke="${col(o)}" stroke-width="${sw(o)}" stroke-linejoin="round"/>`;
+  const dot=(x,y,o)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${col(o)}"/>`;
+  const gin=(g)=>{ const t=hpType(q,g); return !t ? g.x : t==='OR' ? g.x+5 : t==='XOR' ? g.x-4 : g.x; };
+  const pin=(g,k)=> g.ins.length===1 ? g.y : (k===0?g.y-12:g.y+12);
+  let w='', d='', lab='';
+  // 入力 A・B（A は上の回路の上側の入力，B は下の回路の下側の入力にまっすぐ入る）
+  const top=T.gates.find(g=>g.y===70), bot=G.c;
+  const yA=pin(top,0), yB=pin(bot,1);
+  w+=L(`34,${yA} ${gin(top)},${yA}`,v.A)+L(`70,${yA} 70,${pin(bot,0)} ${gin(bot)},${pin(bot,0)}`,v.A)+dot(70,yA,v.A);
+  w+=L(`34,${yB} ${gin(bot)},${yB}`,v.B)+L(`96,${yB} 96,${pin(top,1)} ${gin(top)},${pin(top,1)}`,v.B)+dot(96,yB,v.B);
+  lab+=`<text x="8" y="${yA+6}" font-size="17" font-weight="800">A</text><text x="40" y="${yA-8}" font-size="14" font-weight="800" fill="${col(v.A)}">${v.A}</text>`;
+  lab+=`<text x="8" y="${yB+6}" font-size="17" font-weight="800">B</text><text x="40" y="${yB-8}" font-size="14" font-weight="800" fill="${col(v.B)}">${v.B}</text>`;
+  const OX=520, show=(k)=>ev[k]===undefined?'?':ev[k];
+  if(q.tp==='h1'){
+    const n=G.n, sg=G.s;
+    // C の出力：分かれて NOT へ
+    w+=L(`${bot.x+62},${bot.y} ${OX},${bot.y}`,v.c)+L(`280,${bot.y} 280,${n.y} ${gin(n)},${n.y}`,v.c)+dot(280,bot.y,v.c);
+    w+=L(`${top.x+62},${top.y} 380,${top.y} 380,${pin(sg,0)} ${gin(sg)},${pin(sg,0)}`,v.or);
+    w+=L(`${n.x+62},${n.y} 390,${n.y} 390,${pin(sg,1)} ${gin(sg)},${pin(sg,1)}`,v.n);
+    w+=L(`${sg.x+62},${sg.y} ${OX},${sg.y}`,v.s);
+  } else {
+    w+=L(`${top.x+62},${top.y} ${OX},${top.y}`,v.s)+L(`${bot.x+62},${bot.y} ${OX},${bot.y}`,v.c);
+  }
+  const sY=T.gates.find(g=>g.id==='s').y;
+  lab+=`<text x="${OX+6}" y="${sY+6}" font-size="17" font-weight="800">S</text><text x="${OX+24}" y="${sY+6}" font-size="17" font-weight="800" fill="${ev.S===1?'#e8452c':ev.S===undefined?'#999':'#333'}">${show('S')}</text>`;
+  lab+=`<text x="${OX+6}" y="${bot.y+6}" font-size="17" font-weight="800">C</text><text x="${OX+24}" y="${bot.y+6}" font-size="17" font-weight="800" fill="${ev.C===1?'#e8452c':ev.C===undefined?'#999':'#333'}">${show('C')}</text>`;
+  let gs='';
+  T.gates.forEach(g=>{
+    const isBl=q.bl.includes(g.id), t=hpType(q,g), on=v[g.id]===undefined?-1:v[g.id];
+    if(t && !(isBl && (t==='NOT')!==(g.ins.length===1))) gs+=p2Gate(t,g.x,g.y,on,false);
+    else gs+=`<line x1="${g.x+62}" y1="${g.y}" x2="${g.x+62}" y2="${g.y}"/>`;
+    if(isBl){
+      const k=HP_KANA[q.bl.indexOf(g.id)], bad=t && (t==='NOT')!==(g.ins.length===1);
+      gs+=`<rect x="${g.x-16}" y="${g.y-32}" width="${82}" height="64" rx="6" fill="${t&&!bad?'none':'#f7f3ff'}" stroke="#7b68b5" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+      if(!t||bad) gs+=`<text x="${g.x+25}" y="${g.y+10}" text-anchor="middle" font-size="26" font-weight="800" fill="${bad?'#e8452c':'#7b68b5'}">${bad?'×':'?'}</text>`;
+      gs+=`<text x="${g.x-12}" y="${g.y-38}" font-size="15" font-weight="800" fill="#7b68b5">${k}</text>`;
+    }
+  });
+  return `<svg viewBox="0 0 560 250">${w}${gs}${lab}</svg>`;
+}
+function hpUpdate(){
+  const root=document.getElementById('sec-hp'); if(!root) return;
+  const q=HP_SET[HP.n], T=HP_T[q.tp];
+  root.querySelector('.hpno').textContent=`問題 ${HP.n+1}`;
+  root.querySelector('.hpq').textContent=T.name;
+  root.querySelectorAll('[data-hpn]').forEach(b=>b.classList.toggle('on', +b.dataset.hpn===HP.n));
+  const allOk = q.bl.every(id=>HP.sel[id]) && [0,1,2,3].every(r=>{ const e=hpEval(q,r>>1,r&1); return e.C===((r>>1)&(r&1)) && e.S===((r>>1)^(r&1)); });
+  root.querySelector('.hpsels').innerHTML = q.bl.map((id,i)=>`<div class="hpsel"><span class="bl">□${HP_KANA[i]}</span>${['AND','OR','NOT','XOR'].map(t=>{
+      const on=HP.sel[id]===t, mk = on && HP.checked ? (allOk?' ok':' ng') : on ? ' on' : '';
+      return `<button class="${mk.trim()}" data-hpg="${id}" data-hpt="${t}">${t}</button>`; }).join('')}</div>`).join('');
+  const ev=hpEval(q,HP.A,HP.B);
+  root.querySelector('.hpcirc').innerHTML=hpSvg(q,ev);
+  root.querySelectorAll('[data-hpin]').forEach(b=>{ const v=HP[b.dataset.hpin]; b.textContent=v; b.classList.toggle('one',v===1); });
+  const perfect = HP.checked && !HP.shown && allOk;
+  const cell=(x,ok)=> x===undefined ? `<td style="color:#aaa">?</td>` : `<td class="${HP.checked?(ok?'good':'bad'):''}">${x}</td>`;
+  root.querySelector('.hptw').innerHTML = `<table class="p2tbl hptbl"><tr><th colspan="2">入力</th><th class="o" colspan="2">正しい答え</th><th colspan="2" style="background:#e8f0fd">選んだ回路</th></tr>
+    <tr><th>A</th><th>B</th><th class="o">C</th><th class="o">S</th><th style="background:#e8f0fd">C</th><th style="background:#e8f0fd">S</th></tr>
+    ${[0,1,2,3].map(r=>{ const a=r>>1,b=r&1, e=hpEval(q,a,b), c=a&b, s2=a^b;
+      return `<tr class="${a===HP.A&&b===HP.B?'sel':''}"><td class="in" data-hpr="${r}">${a}</td><td class="in" data-hpr="${r}">${b}</td><td>${c}</td><td>${s2}</td>${cell(e.C,e.C===c)}${cell(e.S,e.S===s2)}</tr>`; }).join('')}
+    </table>` + (perfect ? `<svg class="ipmaru" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="正解"><path d="M50 8 C78 6 94 26 92 52 C90 80 66 94 44 92 C18 89 6 68 9 45 C12 22 32 9 58 11" fill="none" stroke="#e8452c" vector-effect="non-scaling-stroke" style="stroke-width:5px" stroke-linecap="round"/></svg>` : '');
+  const msg=root.querySelector('.hpmsg');
+  const blank=q.bl.filter(id=>!HP.sel[id]).length;
+  const wrongIn=q.bl.some(id=>{ const g=T.gates.find(x=>x.id===id), t=HP.sel[id]; return t && (t==='NOT')!==(g.ins.length===1); });
+  if(HP.shown) msg.innerHTML='正しい答えを表示しています。A・B を変えて，C・S が正しく出ることを確かめよう。';
+  else if(HP.checked) msg.innerHTML = blank ? `<span class="bad">まだ選んでいない□があります。</span>`
+    : allOk ? `<span class="good">正解！ どの入力でも正しい C・S が出ます。</span>`
+    : wrongIn ? `<span class="bad">入力の本数に注意しよう。NOT 回路は入力が1本，AND・OR・XOR 回路は入力が2本です。</span>`
+    : `<span class="bad">表の赤いマスの行で，正しい答えと合いません。A・B を変えて確かめよう。</span>`;
+  else msg.innerHTML = wrongIn ? `<span class="bad">× の□は入力の本数が合いません（NOT は入力1本，AND・OR・XOR は入力2本）。</span>` : '';
+}
+function hpClick(e){
+  const g=e.target.closest('[data-hpg]');
+  if(g){ HP.sel[g.dataset.hpg]=g.dataset.hpt; HP.checked=false; HP.shown=false; hpUpdate(); return true; }
+  const i=e.target.closest('[data-hpin]');
+  if(i){ HP[i.dataset.hpin]^=1; hpUpdate(); return true; }
+  const r=e.target.closest('[data-hpr]');
+  if(r){ HP.A=+r.dataset.hpr>>1; HP.B=+r.dataset.hpr&1; hpUpdate(); return true; }
+  const nb=e.target.closest('[data-hpn]');
+  if(nb){ hpLoad(+nb.dataset.hpn); hpUpdate(); return true; }
+  const b=e.target.closest('[data-hp]'); if(!b) return false;
+  const k=b.dataset.hp, q=HP_SET[HP.n];
+  if(k==='check'){ HP.checked=true; HP.shown=false; }
+  else if(k==='clear'){ HP.sel={}; HP.checked=false; HP.shown=false; }
+  else if(k==='show'){ const T=HP_T[q.tp]; q.bl.forEach(id=>HP.sel[id]=T.gates.find(x=>x.id===id).t); HP.checked=true; HP.shown=true; }
+  else if(k==='next'){ hpLoad((HP.n+1)%HP_SET.length); }
+  hpUpdate(); return true;
+}
+
+/* ---------- 練習：XOR でビットごとの計算 ---------- */
+const XP_SET = [
+  {m:'enc', a:'10110010', k:'11001100'},
+  {m:'dec', a:'01111110', k:'11001100', note:'問題1の答えに，同じ鍵 K でもう一度 XOR すると，元の A（10110010）に戻ります。これが暗号の「復号」です。'},
+  {m:'enc', a:'01000001', k:'00100000', note:'01000001 は文字「A」の文字コード，答えの 01100001 は「a」です。00100000 との XOR で大文字と小文字が入れかわります。'},
+  {m:'enc', a:'10101010', k:'11111111', note:'1 との XOR は，0 と 1 を反転させます（NOT と同じはたらき）。'},
+  {m:'enc', a:'10101010', k:'00000000', note:'0 との XOR は，元の値がそのまま残ります。'},
+  {m:'enc', a:'11010011', k:'11010011', note:'同じ値どうしの XOR は，すべて 0 になります。'}
+];
+const XP = { n:0, a:'', k:'', m:'enc', note:'', ans:{}, checked:false, shown:false };
+function xpLoad(n){
+  XP.n=n; XP.ans={}; XP.checked=false; XP.shown=false;
+  if(n<XP_SET.length){ Object.assign(XP, {m:XP_SET[n].m, a:XP_SET[n].a, k:XP_SET[n].k, note:XP_SET[n].note||''}); }
+  else { const r=()=>[...Array(8)].map(()=>Math.random()<.5?1:0).join(''); Object.assign(XP,{m:'enc',a:r(),k:r(),note:''}); }
+}
+xpLoad(0);
+const xpRes = ()=>[...XP.a].map((c,i)=>(+c)^(+XP.k[i]));
+function xpHtml(){
+  return `<div class="ipbody">
+    <p>XOR は，二つの入力が<b>異なるとき 1</b>，<b>同じとき 0</b> になります。8ビットの各桁ごとに XOR を計算しよう。<br>
+    データ A に鍵 K を XOR すると暗号文になり，暗号文に<b>同じ鍵 K でもう一度 XOR すると元に戻ります</b>（暗号化と復号）。</p>
+    <div class="iptop"><span class="ipno xpno"></span><span class="ipq xpq"></span></div>
+    <div class="ipops" style="margin:0 0 4px">問題選択：${XP_SET.map((_,i)=>`<button data-xpn="${i}">問題${i+1}</button>`).join(' ')} <button data-xpn="r">ランダム</button></div>
+    <p class="note" style="margin:0 0 12px;text-align:left">※ 答えの行のマスを押すたびに 1 → 0 と切りかわります。全部のマスを決めてから「答え合わせ」を押そう。</p>
+    <div class="p2tw xptw"></div>
+    <div class="ipact">
+      <button class="main" data-xp="check">答え合わせ</button>
+      <button data-xp="clear">やり直す</button>
+      <button data-xp="show">答えを見る</button>
+      <button data-xp="next">次の問題 ▶</button>
+    </div>
+    <div class="ipmsg xpmsg"></div>
+    <table class="iptt"><caption style="font-weight:700;text-align:left">ヒント：XOR の真理値表</caption><tr><th>A</th><th>K</th><th>A XOR K</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table>
+  </div>`;
+}
+function xpUpdate(){
+  const root=document.getElementById('sec-xp'); if(!root) return;
+  const R=xpRes(), dec=XP.m==='dec';
+  root.querySelector('.xpno').textContent = XP.n<XP_SET.length ? `問題 ${XP.n+1}` : 'ランダム問題';
+  root.querySelector('.xpq').textContent = dec ? '暗号文 C と鍵 K を XOR して，元のデータを求めよう（復号）' : 'データ A と鍵 K を XOR しよう';
+  root.querySelectorAll('[data-xpn]').forEach(b=>b.classList.toggle('on', b.dataset.xpn===(XP.n<XP_SET.length?String(XP.n):'r')));
+  let ok=0, blank=0; R.forEach((v,i)=>{ const a=XP.ans[i]; if(a===undefined) blank++; else if(a===v) ok++; });
+  const perfect = XP.checked && !XP.shown && ok===8;
+  const fix=(c)=>`<td class="fix${c==='1'?' v1':''}">${c}</td>`;
+  const cell=(i)=>{ const a=XP.ans[i], mk = XP.checked && a!==undefined ? (a===R[i]?' ok':' ng') : '';
+    return `<td class="c${mk}"><button class="${a===undefined?'u':(a?'v1':'')}" data-xpc="${i}" aria-label="${8-i}桁目">${a===undefined?'?':a}</button></td>`; };
+  root.querySelector('.xptw').innerHTML = `<table class="p3tbl xptbl">
+    <tr><th></th>${[8,7,6,5,4,3,2,1].map(n=>`<th>${n}桁目</th>`).join('')}</tr>
+    <tr><td class="lab">${dec?'暗号文 C':'データ A'}</td>${[...XP.a].map(fix).join('')}</tr>
+    <tr><td class="lab">XOR 鍵 K</td>${[...XP.k].map(fix).join('')}</tr>
+    <tr class="sum"><td class="lab" style="color:#e8452c">${dec?'元のデータ':'暗号文'}</td>${R.map((_,i)=>cell(i)).join('')}</tr>
+  </table>` + (perfect ? `<svg class="ipmaru" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="正解"><path d="M50 8 C78 6 94 26 92 52 C90 80 66 94 44 92 C18 89 6 68 9 45 C12 22 32 9 58 11" fill="none" stroke="#e8452c" vector-effect="non-scaling-stroke" style="stroke-width:5px" stroke-linecap="round"/></svg>` : '');
+  const msg=root.querySelector('.xpmsg'), tail = XP.note ? `<br>${XP.note}` : '';
+  if(XP.shown) msg.innerHTML='正しい答えを表示しています。'+tail;
+  else if(XP.checked) msg.innerHTML = blank ? `<span class="bad">まだ決めていないマスが ${blank} 個あります。</span>`
+    : perfect ? `<span class="good">全問正解！</span>${tail}`
+    : `<span class="bad">8マス中 ${ok} マス正解。赤い枠のマスを見直そう（同じなら 0，異なれば 1）。</span>`;
+  else msg.innerHTML='';
+}
+function xpClick(e){
+  const c=e.target.closest('[data-xpc]');
+  if(c){ const i=+c.dataset.xpc; XP.ans[i]=XP.ans[i]===1?0:1; XP.checked=false; XP.shown=false; xpUpdate(); return true; }
+  const nb=e.target.closest('[data-xpn]');
+  if(nb){ xpLoad(nb.dataset.xpn==='r'?XP_SET.length:+nb.dataset.xpn); xpUpdate(); return true; }
+  const b=e.target.closest('[data-xp]'); if(!b) return false;
+  const k=b.dataset.xp;
+  if(k==='check'){ XP.checked=true; XP.shown=false; }
+  else if(k==='clear'){ XP.ans={}; XP.checked=false; XP.shown=false; }
+  else if(k==='show'){ xpRes().forEach((v,i)=>XP.ans[i]=v); XP.checked=true; XP.shown=true; }
+  else if(k==='next'){ xpLoad(XP.n+1); }
+  xpUpdate(); return true;
+}
+
+/* ---------- 練習：全加算回路の中の値 ---------- */
+const FP_SET = [[1,0,1],[1,1,0],[0,1,1],[1,1,1],[0,0,1],[1,0,0],[0,1,0],[0,0,0]];
+const FP = { n:0, ans:{}, checked:false, shown:false };
+const FP_KEYS = ['S1','C1','C2','S','Co'];
+function fpLoad(n){ FP.n=n; FP.ans={}; FP.checked=false; FP.shown=false; }
+function fpVals(){ const [A,B,Ci]=FP_SET[FP.n]; const S1=A^B, C1=A&B, S=S1^Ci, C2=S1&Ci, Co=C1|C2; return {A,B,Ci,S1,C1,C2,S,Co}; }
+function fpHtml(){
+  return `<div class="ipbody">
+    <p>全加算回路は，<b>半加算回路2個</b>と <b>OR 回路</b>でできています。<br>
+    入力 A・B・Ci から，途中の値 S1・C1・C2 と，出力 S・Co を順に求めよう（半加算回路は，S＝XOR，C＝AND）。</p>
+    <div class="iptop"><span class="ipno fpno"></span><span class="ipq fpq"></span></div>
+    <div class="ipops" style="margin:0 0 4px">問題選択：${FP_SET.map((_,i)=>`<button data-fpn="${i}">問題${i+1}</button>`).join(' ')}</div>
+    <p class="note" style="margin:0 0 12px;text-align:left">※ 表の S1・C1・C2・S・Co のマスを押すたびに 1 → 0 と切りかわります。全部のマスを決めてから「答え合わせ」を押そう。</p>
+    <div class="p2row">
+      <div class="p2circ fpcirc"></div>
+      <div><div class="p2tw fptw"></div></div>
+    </div>
+    <div class="ipact">
+      <button class="main" data-fp="check">答え合わせ</button>
+      <button data-fp="clear">やり直す</button>
+      <button data-fp="show">答えを見る</button>
+      <button data-fp="next">次の問題 ▶</button>
+    </div>
+    <div class="ipmsg fpmsg"></div>
+  </div>`;
+}
+function fpSvg(v, rev){
+  const col=o=>o===1?'#e8452c':'#444', sw=o=>o===1?4:3;
+  const k=(n)=> rev ? v[n] : -1;
+  const L=(pts,o)=>`<polyline points="${pts}" fill="none" stroke="${col(o)}" stroke-width="${sw(o)}" stroke-linejoin="round"/>`;
+  const val=(n,x,y,anchor='start')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="14" font-weight="800"><tspan fill="#2f6fd6">${n}</tspan> <tspan fill="${rev?(v[n]?'#e8452c':'#333'):'#999'}">${rev?v[n]:'?'}</tspan></text>`;
+  let h='';
+  h+=L('40,50 120,50',v.A)+L('40,90 120,90',v.B)+L('40,180 280,180',v.Ci);
+  h+=L('200,50 250,50 250,70 280,70',k('S1'));
+  h+=L('200,90 222,90 222,222 400,222 400,172 425,172',k('C1'));
+  h+=L('360,70 510,70',k('S'))+L('360,148 425,148',k('C2'));
+  h+=L('482,160 510,160',k('Co'));
+  const box=(x,y,w,hh,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="6" fill="#fff" stroke="#333" stroke-width="2.5"/><text x="${x+w/2}" y="${y+hh/2-2}" text-anchor="middle" font-size="13" font-weight="800">半加算</text><text x="${x+w/2}" y="${y+hh/2+15}" text-anchor="middle" font-size="13" font-weight="800">回路${t}</text>`;
+  h+=box(120,30,80,80,'①')+box(280,45,80,160,'②');
+  h+=`<text x="114" y="55" text-anchor="end" font-size="10" fill="#777"></text>`;
+  h+=`<text x="124" y="46" font-size="10" fill="#777">A</text><text x="124" y="104" font-size="10" fill="#777">B</text><text x="196" y="46" text-anchor="end" font-size="10" fill="#777">S</text><text x="196" y="104" text-anchor="end" font-size="10" fill="#777">C</text>`;
+  h+=`<text x="356" y="64" text-anchor="end" font-size="10" fill="#777">S</text><text x="356" y="142" text-anchor="end" font-size="10" fill="#777">C</text>`;
+  h+=p2Gate('OR',420,160,k('Co'),false);
+  [['A',50],['B',90],['Ci',180]].forEach(([n,y])=>{ h+=`<text x="6" y="${y+6}" font-size="16" font-weight="800">${n}</text><text x="${n==='Ci'?30:24}" y="${y-8}" font-size="14" font-weight="800" fill="${col(v[n])}">${v[n]}</text>`; });
+  h+=val('S1',206,42)+val('C1',228,110)+val('C2',364,140)+val('S',514,76)+val('Co',514,166);
+  h+=`<text x="451" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#7b68b5">OR</text>`;
+  return `<svg viewBox="0 0 560 240">${h}</svg>`;
+}
+function fpUpdate(){
+  const root=document.getElementById('sec-fp'); if(!root) return;
+  const v=fpVals();
+  root.querySelector('.fpno').textContent=`問題 ${FP.n+1}`;
+  root.querySelector('.fpq').textContent=`A＝${v.A}，B＝${v.B}，Ci＝${v.Ci} のとき`;
+  root.querySelectorAll('[data-fpn]').forEach(b=>b.classList.toggle('on', +b.dataset.fpn===FP.n));
+  let ok=0, blank=0; FP_KEYS.forEach(key=>{ const a=FP.ans[key]; if(a===undefined) blank++; else if(a===v[key]) ok++; });
+  const perfect = FP.checked && !FP.shown && ok===5;
+  const cell=(key)=>{ const a=FP.ans[key], mk = FP.checked && a!==undefined ? (a===v[key]?' ok':' ng') : '';
+    return `<td class="c${mk}"><button class="${a===undefined?'u':(a?'v1':'')}" data-fpc="${key}" aria-label="${key}">${a===undefined?'?':a}</button></td>`; };
+  root.querySelector('.fptw').innerHTML = `<table class="fpans">
+    <tr><th class="i" colspan="3">入力</th><th colspan="3">途中の値</th><th colspan="2">出力</th></tr>
+    <tr><th class="i">A</th><th class="i">B</th><th class="i">Ci</th><th>S1</th><th>C1</th><th>C2</th><th>S</th><th>Co</th></tr>
+    <tr>${['A','B','Ci'].map(n=>`<td class="fix${v[n]?' v1':''}">${v[n]}</td>`).join('')}${FP_KEYS.map(cell).join('')}</tr>
+  </table>` + (perfect ? `<svg class="ipmaru" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="正解"><path d="M50 8 C78 6 94 26 92 52 C90 80 66 94 44 92 C18 89 6 68 9 45 C12 22 32 9 58 11" fill="none" stroke="#e8452c" vector-effect="non-scaling-stroke" style="stroke-width:5px" stroke-linecap="round"/></svg>` : '');
+  root.querySelector('.fpcirc').innerHTML = fpSvg(v, FP.shown||perfect);
+  const msg=root.querySelector('.fpmsg'), sum=v.A+v.B+v.Ci;
+  const tail=`<br>${v.A} ＋ ${v.B} ＋ ${v.Ci} ＝ ${sum}（2進数で ${v.Co}${v.S}）。Co が上の桁への桁上がり，S が1の位です。`;
+  if(FP.shown) msg.innerHTML='正しい答えを表示しています。'+tail;
+  else if(FP.checked) msg.innerHTML = blank ? `<span class="bad">まだ決めていないマスが ${blank} 個あります。</span>`
+    : perfect ? `<span class="good">全問正解！</span>${tail}`
+    : `<span class="bad">5マス中 ${ok} マス正解。赤い枠のマスを見直そう（①→②→OR の順に）。</span>`;
+  else msg.innerHTML='';
+}
+function fpClick(e){
+  const c=e.target.closest('[data-fpc]');
+  if(c){ const k=c.dataset.fpc; FP.ans[k]=FP.ans[k]===1?0:1; FP.checked=false; FP.shown=false; fpUpdate(); return true; }
+  const nb=e.target.closest('[data-fpn]');
+  if(nb){ fpLoad(+nb.dataset.fpn); fpUpdate(); return true; }
+  const b=e.target.closest('[data-fp]'); if(!b) return false;
+  const k=b.dataset.fp;
+  if(k==='check'){ FP.checked=true; FP.shown=false; }
+  else if(k==='clear'){ FP.ans={}; FP.checked=false; FP.shown=false; }
+  else if(k==='show'){ const v=fpVals(); FP_KEYS.forEach(key=>FP.ans[key]=v[key]); FP.checked=true; FP.shown=true; }
+  else if(k==='next'){ fpLoad((FP.n+1)%FP_SET.length); }
+  fpUpdate(); return true;
+}
+
+const PR = {
+  img:{html:imgHtml, update:imgUpdate, click:imgClick}, hp:{html:hpHtml, update:hpUpdate, click:hpClick},
+  xp:{html:xpHtml, update:xpUpdate, click:xpClick},     p2:{html:p2Html, update:p2Update, click:p2Click},
+  fp:{html:fpHtml, update:fpUpdate, click:fpClick},     p3:{html:p3Html, update:p3Update, click:p3Click}
+};
 
 /* ---------- 8ビット減算回路（別ページを埋め込み） ---------- */
 const EMB = { f_sub8: "<!DOCTYPE html>\n<html lang=\"ja\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>演算回路で引き算（8ビット）<\/title>\n<style>\n:root{--purple:#7b68b5;--red:#e8452c;--blue:#2f6fd6}\n*{box-sizing:border-box}\nbody{margin:0;padding:16px;background:#f5f5f5;color:#333;\n  font-family:\"Hiragino Kaku Gothic ProN\",\"Hiragino Sans\",\"Noto Sans JP\",\"Yu Gothic\",Meiryo,sans-serif}\n.wrap{max-width:1000px;margin:0 auto}\nh1{font-size:22px;margin:4px 0 4px}\n.lead{margin:0 0 14px;line-height:1.7}\n.card{background:#fff;border:2px solid #d8d8d8;border-radius:8px;padding:16px 20px;margin-bottom:14px}\n.inputs{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font-size:18px;font-weight:700}\n.inputs input{width:90px;font-size:22px;font-weight:700;padding:4px 8px;border:2px solid #d46a6a;border-radius:6px;background:#fde3e3;text-align:center;font-family:inherit}\n.inputs .op{font-size:26px}\n.inputs .hint{font-size:13px;font-weight:400;color:#777}\n.steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}\n.steps button{border:2px solid var(--purple);background:#fff;color:var(--purple);border-radius:20px;padding:6px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}\n.steps button.on{background:var(--purple);color:#fff}\n.nav{display:flex;justify-content:space-between;margin:0 0 14px}\n.nav button{border:2px solid #888;background:#fff;border-radius:6px;padding:8px 16px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}\n.nav button:disabled{opacity:.35;cursor:default}\nh2{font-size:18px;margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid var(--purple)}\n.panel p{line-height:1.8;margin:0 0 10px}\n.box{background:#fff9e6;border-radius:6px;padding:12px 16px;margin:10px 0;line-height:1.8}\n.tw{overflow-x:auto}\ntable{border-collapse:collapse;font-size:16px;margin:6px 0}\nth,td{border:1px solid #555;min-width:38px;height:34px;text-align:center;padding:0 4px;background:#fff}\nth{background:#e6d2ef;font-size:13px}\ntd.lab{min-width:96px;font-weight:700;background:#f4eef8;white-space:nowrap}\ntd.one{color:var(--red);font-weight:700}\ntd.flip{background:#fff36b}\ntd.res{background:#ffd23f;font-weight:700}\ntr.sumline td{border-top:3px solid #333}\n.big{font-size:28px;font-weight:800}\n.big .r{color:var(--red)}\nsvg{display:block;width:100%;height:auto;font-family:inherit}\n.legend{font-size:13px;color:#666}\n.player{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 8px}\n.player button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:86px;padding:8px 10px;border:2px solid #888;background:#fff;border-radius:8px;font-size:20px;font-weight:800;cursor:pointer;font-family:inherit;color:#444;touch-action:manipulation;-webkit-tap-highlight-color:transparent}\n.player button span{font-size:12px;font-weight:700}\n.player button.main{border-color:var(--red);color:var(--red);background:#fff5f3}\n.player button.play{border-color:var(--purple);color:var(--purple)}\n.player button:disabled{opacity:.3;cursor:default}\n.player button:not(:disabled):active{transform:translateY(2px)}\n.prog{margin:0 0 6px}\n@media(max-width:600px){.player{flex-wrap:nowrap;gap:4px}.player button{flex:1 1 0;min-width:0;font-size:16px;padding:6px 2px}.player button span{font-size:10px;white-space:nowrap}}\n.r{color:var(--red)}\ntd.decol,th.decol{min-width:64px;font-size:20px;font-weight:800;background:#e8f0fd}\nth.decol{font-size:13px}\ntd.arr,th.arr{border:none;background:transparent;min-width:34px;font-size:18px;font-weight:800;color:var(--purple)}\ntd.bincol,th.bincol{min-width:110px;background:#e8f0fd;font-family:Menlo,Consolas,monospace;font-size:18px;font-weight:800;letter-spacing:1px}\nth.bincol{font-family:inherit;font-size:12px;letter-spacing:0;line-height:1.3}\ntr.gray td{color:#bbb !important;background:#f4f4f4 !important}\ntr.gray td.arr{background:transparent !important;color:#ddd !important}\ntable.wide tr.sumline td{border-top:3px solid #333}\ntable.wide tr.sumline td.arr{border-top:none}\ntr.seprow td{border:none !important;background:transparent !important;height:40px;padding:0}\ntd.sepcell{color:var(--purple);font-size:16px}\ntd.seplab{color:var(--purple);font-weight:800;font-size:13px;white-space:nowrap}\ntable.wide{table-layout:fixed;width:844px}\ntable.wide th,table.wide td{min-width:0 !important}\ntd.seplab{white-space:nowrap !important;overflow:visible;text-align:left;padding-left:8px !important}\n.badge{display:inline-block;vertical-align:middle;font-size:14px;font-weight:800;color:#fff;background:var(--purple);border-radius:14px;padding:3px 12px;margin-left:6px}\n.defs{display:grid;grid-template-columns:auto auto auto auto auto;gap:6px 10px;align-items:baseline;justify-content:start;margin:4px 0 0}\n.defs .dv{font-family:Menlo,Consolas,monospace;font-weight:700;text-align:right}\n.defs .dn{font-weight:800;color:var(--blue);text-align:right}\n@media(max-width:600px){.defs{font-size:13px;gap:4px 6px}}\n.result{display:inline-block;min-width:70px;padding:4px 12px;font-size:24px;font-weight:800;color:var(--red);border:2px solid var(--red);border-radius:6px;background:#fff;text-align:center}\n.inputs .hint{flex-basis:100%}\ntd.tagcell,th.tagcell{border:none !important;background:transparent !important;text-align:left;padding-left:10px;font-weight:800;color:var(--blue);white-space:nowrap}\ntr.gray td.tagcell{background:transparent !important}\ntr.carryrow td{border:none !important;background:transparent !important;height:40px;padding:0 0 2px;vertical-align:bottom}\ntd.cy{color:var(--red);font-weight:800;font-size:13px}\ntd.c9.blank,th.c9.blank{border:none !important;background:transparent !important}\nth.c9{background:#f6d5d0}\ntd.c9.over{color:var(--red);font-weight:800;background:#fde3e3;text-decoration:line-through}\ntable.wide tr.sumline td.c9.blank,table.wide tr.sumline td.tagcell{border-top:none !important}\ntd.res{background:#ffd23f;font-weight:800}\n.b9wrap{position:relative;display:inline-block}\n.b9{position:absolute;right:100%;margin-right:3px;color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}\n.svgwrap{overflow-x:auto}\n@media(max-width:700px){.svgwrap svg{min-width:760px}}\nbody{background:#fff !important;padding:4px 0 8px !important}\nh1{display:none}\n.wrap{max-width:none}\n<\/style>\n<\/head>\n<body>\n<div class=\"wrap\">\n<h1>演算回路で引き算をしよう <span class=\"badge\">8ビット（0〜255）<\/span><\/h1>\n<p class=\"lead\">コンピュータには引き算専用の回路はなく，<b>NOT回路<\/b>と<b>全加算回路<\/b>を使って，引き算をたし算に変えて計算します。<br>このページでは，数をすべて <b>8桁の2進数（8ビット）<\/b> で扱います。<\/p>\n\n<div class=\"card inputs\">\n  <label>A <input type=\"number\" id=\"inA\" min=\"0\" max=\"255\" value=\"45\"><\/label>\n  <span class=\"op\">−<\/span>\n  <label>B <input type=\"number\" id=\"inB\" min=\"0\" max=\"255\" value=\"28\"><\/label>\n  <span class=\"op\">＝<\/span><span class=\"result\" id=\"res\"><\/span>\n  <span class=\"hint\">A，B には 0〜255 の整数を入れられます（最初は 45 − 28）。<\/span>\n<\/div>\n\n<div class=\"card\">\n  <div class=\"steps\" id=\"steps\"><\/div>\n  <div class=\"nav\"><button id=\"prev\">◀ 前へ<\/button><button id=\"next\">次へ ▶<\/button><\/div>\n  <div class=\"panel\" id=\"panel\"><\/div>\n<\/div>\n<\/div>\n\n<script>\nconst RED='#e8452c', WIRE='#444', BLUE='#2f6fd6';\nconst STEPS=['① A・Bを2進数に直す','② NOT B','③ NOT B＋1','④ A＋NOT B＋1','①〜④ 全加算回路でイメージ','⑤ 答え'];\nlet step=0, ripple=0, timer=null;\n\nconst clamp=v=>Math.max(0,Math.min(255,Math.round(Number(v)||0)));\nfunction calc(){\n  const A=clamp(inA.value), B=clamp(inB.value), NB=(~B)&255;\n  const a=[],b=[],nb=[],s=[],c=[1];\n  for(let i=0;i<8;i++){ a[i]=(A>>i)&1; b[i]=(B>>i)&1; nb[i]=(NB>>i)&1;\n    const t=a[i]+nb[i]+c[i]; s[i]=t&1; c[i+1]=t>>1; }\n  const R=s.reduce((t,v,i)=>t+(v<<i),0);\n  return {A,B,NB,a,b,nb,s,c,R,Co:c[8]};\n}\nconst bin=n=>n.toString(2).padStart(8,'0');\nconst W=[128,64,32,16,8,4,2,1];\n\n/* ---------- 回路図（全加算回路8個＋NOT回路8個） ---------- */\nfunction L(pts,on){return `<polyline points=\"${pts}\" fill=\"none\" stroke=\"${on?RED:WIRE}\" stroke-width=\"${on?4:3}\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>`;}\nfunction circuit(d){\n  let h='';\n  for(let i=0;i<8;i++){\n    const x=60+(7-i)*105, done=i<ripple, cur=i===ripple && ripple<8;\n    const ax=x+20, bx=x+60;\n    h+=`<text x=\"${ax}\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">A${i}<\/text>\n      <text x=\"${ax}\" y=\"36\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"${d.a[i]?RED:'#333'}\">${d.a[i]}<\/text>\n      <text x=\"${bx}\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">B${i}<\/text>\n      <text x=\"${bx}\" y=\"36\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"${d.b[i]?RED:'#333'}\">${d.b[i]}<\/text>\n      ${L(`${ax},44 ${ax},150`,d.a[i])}${L(`${bx},44 ${bx},70`,d.b[i])}\n      <path d=\"M${bx-11} 70 L${bx+11} 70 L${bx} 92 Z\" fill=\"#fff\" stroke=\"#444\" stroke-width=\"2.5\"/>\n      <circle cx=\"${bx}\" cy=\"97\" r=\"4.5\" fill=\"#fff\" stroke=\"#444\" stroke-width=\"2.5\"/>\n      ${L(`${bx},102 ${bx},150`,d.nb[i])}\n      <text x=\"${bx+8}\" y=\"130\" font-size=\"13\" font-weight=\"800\" fill=\"${d.nb[i]?BLUE:'#999'}\">${d.nb[i]}<\/text>`;\n    // carry in\n    if(i===0) h+=`${L(`${x+80},180 ${x+102},180`,1)}<text x=\"${x+106}\" y=\"158\" font-size=\"13\" font-weight=\"800\" fill=\"#7b68b5\">Ci<\/text><text x=\"${x+106}\" y=\"176\" font-size=\"13\" font-weight=\"800\" fill=\"#1b9e3e\">1<\/text><text x=\"${x+106}\" y=\"194\" font-size=\"11\" fill=\"#666\">(+1)<\/text>`;\n    // carry out\n    const co=d.c[i+1], coShow=done;\n    if(i<7) h+=`${L(`${x},180 ${x-25},180`,coShow&&co)}<text x=\"${x-12}\" y=\"172\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"${coShow?(co?RED:'#999'):'#bbb'}\">${coShow?co:'?'}<\/text>`;\n    else h+=`${L(`${x},180 22,180 22,272`,coShow&&co)}`;\n    h+=`<rect x=\"${x}\" y=\"150\" width=\"80\" height=\"60\" rx=\"5\" fill=\"${cur?'#fff36b':'#fff'}\" stroke=\"${cur?RED:'#444'}\" stroke-width=\"${cur?3.5:2.5}\"/>\n      <text x=\"${x+40}\" y=\"185\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">全加算<\/text>\n      <text x=\"${x+5}\" y=\"164\" font-size=\"9\" fill=\"#777\">Co<\/text><text x=\"${x+75}\" y=\"164\" text-anchor=\"end\" font-size=\"9\" fill=\"#777\">Ci<\/text>\n      ${L(`${x+40},210 ${x+40},284`,done&&d.s[i])}\n      ${i===ripple-1?`<rect x=\"${x-10}\" y=\"214\" width=\"100\" height=\"34\" rx=\"4\" fill=\"#fff\" stroke=\"#ccc\" stroke-width=\"1\"/>\n        <text x=\"${x+40}\" y=\"228\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\"><tspan fill=\"${RED}\">A${i}<\/tspan><tspan fill=\"#555\">＋<\/tspan><tspan fill=\"${BLUE}\">NOT B${i}<\/tspan><tspan fill=\"#555\">＋<\/tspan><tspan fill=\"#1b9e3e\">Ci<\/tspan><\/text>\n        <text x=\"${x+57}\" y=\"243\" text-anchor=\"end\" font-size=\"11\" font-weight=\"800\"><tspan fill=\"${RED}\">${d.a[i]}<\/tspan>＋<tspan fill=\"${BLUE}\">${d.nb[i]}<\/tspan>＋<tspan fill=\"#1b9e3e\">${d.c[i]}<\/tspan>＝<\/text>\n        <text x=\"${x+64}\" y=\"243\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7b68b5\">${d.c[i+1]}<\/text>\n        <text x=\"${x+75}\" y=\"243\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"${RED}\">${d.s[i]}<\/text>\n        <path d=\"M${x+75} 250 Q${x+75} 284 ${x+54} 291\" fill=\"none\" stroke=\"${RED}\" stroke-width=\"2\" marker-end=\"url(#ahR)\"/>\n        <text x=\"${x+80}\" y=\"276\" font-size=\"10\" font-weight=\"700\" fill=\"${RED}\">S${i}へ<\/text>\n        <path d=\"M${x+64} 250 C${x+64} 292 ${x-17} 292 ${x-17} 192\" fill=\"none\" stroke=\"#7b68b5\" stroke-width=\"2\" marker-end=\"url(#ahP)\"/>\n        <text x=\"${x+4}\" y=\"276\" text-anchor=\"end\" font-size=\"10\" font-weight=\"700\" fill=\"#7b68b5\">Coへ<\/text>`:''}\n      ${done&&d.s[i]?`<circle cx=\"${x+40}\" cy=\"296\" r=\"18\" fill=\"#ffe14d\" opacity=\".45\"/>`:''}\n      <circle cx=\"${x+40}\" cy=\"296\" r=\"11\" fill=\"${done?(d.s[i]?'#ffd400':'#d0d0d0'):'#eee'}\" stroke=\"${done&&d.s[i]?'#b38f00':'#666'}\" stroke-width=\"2.5\"/>\n      <text x=\"${x+40}\" y=\"330\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\"><tspan fill=\"${BLUE}\">S${i}<\/tspan>:<tspan fill=\"${done?(d.s[i]?RED:'#333'):'#aaa'}\">${done?d.s[i]:'?'}<\/tspan><\/text>`;\n  }\n  const end=ripple>=8;\n  h+=`<text x=\"22\" y=\"292\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#888\">Co<\/text>\n    <text x=\"22\" y=\"310\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"${end?(d.Co?RED:'#333'):'#aaa'}\">${end?d.Co:'?'}<\/text>\n    <text x=\"22\" y=\"330\" text-anchor=\"middle\" font-size=\"11\" fill=\"#888\">${d.A>=d.B?'捨てる':''}<\/text>`;\n  // ① の表をそのままの大きさで置き，各桁から全加算回路へ線を広げてつなぐ\n  const X0=23, T=24, RH=34, BX=X0+260, CT=268; // CT: 回路の上端\n  const bg=(x,y,w,hh,fill)=>`<rect x=\"${x}\" y=\"${y}\" width=\"${w}\" height=\"${hh}\" fill=\"${fill}\" stroke=\"#555\" stroke-width=\"1\"/>`;\n  const tx=(x,y,t,o='')=>`<text x=\"${x}\" y=\"${y}\" text-anchor=\"middle\" ${o}>${t}<\/text>`;\n  let top=`<circle cx=\"28\" cy=\"13\" r=\"13\" fill=\"#7b68b5\"/><text x=\"28\" y=\"18\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\">①<\/text><text x=\"48\" y=\"18\" font-size=\"14\" font-weight=\"800\" fill=\"#7b68b5\">A・Bを2進数に直す<tspan font-weight=\"400\" fill=\"#777\" font-size=\"12\">（全加算回路の外：入力装置・プログラム）<\/tspan><\/text>`;\n  // 見出し\n  top+=bg(X0,T,110,RH*2,'#e6d2ef')+bg(X0+110,T,72,RH*2,'#e8f0fd')+tx(X0+146,T+38,'10進数','font-size=\"13\" font-weight=\"700\"');\n  top+=bg(BX,T,352,RH,'#e6d2ef')+tx(BX+176,T+22,'2進数（各桁の重み）','font-size=\"13\" font-weight=\"700\"');\n  W.forEach((w,k)=>{ top+=bg(BX+k*44,T+RH,44,RH,'#e6d2ef')+tx(BX+k*44+22,T+RH+22,w,'font-size=\"13\" font-weight=\"700\"'); });\n  top+=bg(X0+646,T,132,RH*2,'#e8f0fd')+tx(X0+712,T+38,'2進数','font-size=\"13\" font-weight=\"700\"');\n  // A・B の行\n  [['A',d.a,d.A],['B',d.b,d.B]].forEach(([lab,bits,dec],r)=>{\n    const y=T+RH*2+r*RH;\n    top+=bg(X0,y,110,RH,'#f4eef8')+tx(X0+55,y+23,lab,'font-size=\"16\" font-weight=\"800\"');\n    top+=bg(X0+110,y,72,RH,'#e8f0fd')+tx(X0+146,y+25,dec,'font-size=\"20\" font-weight=\"800\"');\n    top+=tx(X0+199,y+23,'▶','font-size=\"16\" fill=\"#7b68b5\"')+tx(X0+629,y+23,'▶','font-size=\"16\" fill=\"#7b68b5\"');\n    for(let k=0;k<8;k++){ const i=7-k, v=bits[i];\n      top+=bg(BX+k*44,y,44,RH,v?'#fff36b':'#fff')+tx(BX+k*44+22,y+23,v,`font-size=\"16\" font-weight=\"${v?800:400}\" fill=\"${v?RED:'#333'}\"`); }\n    top+=bg(X0+646,y,132,RH,'#e8f0fd')+tx(X0+712,y+24,bin(dec),'font-size=\"18\" font-weight=\"800\" font-family=\"Menlo,Consolas,monospace\" letter-spacing=\"1\"');\n  });\n  // 表の各桁 → 全加算回路の入力へ（A は左寄り，B は右寄りから出す）\n  const yA=T+RH*3-5, yB=T+RH*4, yEnd=CT+2;\n  let wires='';\n  for(let k=0;k<8;k++){\n    const i=7-k, ax=80+k*105, bx=120+k*105, sa=BX+k*44+10, sb=BX+k*44+34;\n    wires+=`<path d=\"M${sa} ${yA} L${sa} ${yB} C${sa} ${yB+55} ${ax} ${yEnd-55} ${ax} ${yEnd}\" fill=\"none\" stroke=\"${d.a[i]?RED:WIRE}\" stroke-width=\"${d.a[i]?3:2}\" stroke-linecap=\"round\"/>`;\n    wires+=`<path d=\"M${sb} ${yB-5} L${sb} ${yB} C${sb} ${yB+55} ${bx} ${yEnd-55} ${bx} ${yEnd}\" fill=\"none\" stroke=\"${d.b[i]?RED:WIRE}\" stroke-width=\"${d.b[i]?3:2}\" stroke-linecap=\"round\"/><circle cx=\"${sb}\" cy=\"${yB-5}\" r=\"2\" fill=\"${d.b[i]?RED:WIRE}\"/>`;\n    wires+=`<circle cx=\"${sa}\" cy=\"${yA}\" r=\"2\" fill=\"${d.a[i]?RED:WIRE}\"/>`;\n  }\n  const mark=(x,y,n,c,cap)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"13\" fill=\"${c}\"/><text x=\"${x}\" y=\"${y+5}\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\">${n}<\/text><text x=\"${x}\" y=\"${y+28}\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"${c}\">${cap}<\/text>`;\n  const C2='#2f6fd6', C3='#d98a00', C4='#1b7f3b';\n  const bands=`\n    <rect x=\"52\" y=\"60\" width=\"830\" height=\"80\" rx=\"10\" fill=\"${C2}\" fill-opacity=\".06\" stroke=\"${C2}\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/>\n    ${mark(28,100,'②',C2,'')}\n    <rect x=\"52\" y=\"146\" width=\"830\" height=\"70\" rx=\"10\" fill=\"${C4}\" fill-opacity=\".06\" stroke=\"${C4}\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/>\n    ${mark(28,160,'④',C4,'')}\n    <rect x=\"884\" y=\"140\" width=\"48\" height=\"66\" rx=\"8\" fill=\"${C3}\" fill-opacity=\".08\" stroke=\"${C3}\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n    ${mark(908,116,'③',C3,'')}`;\n  // 下の表（上の表と同じ列）：各桁の和 S が線で転記される\n  const LT=CT+440, done8=ripple>=8;\n  let low='', lw='';\n  // 見出し（行の名前・10進数・256・2進数）\n  low+=bg(X0,LT,110,RH,'#f4eef8')+tx(X0+55,LT+23,'答え','font-size=\"14\" font-weight=\"800\"');\n  low+=bg(X0+110,LT,72,RH,'#e8f0fd')+tx(X0+146,LT+25,done8?d.R:'?','font-size=\"20\" font-weight=\"800\" fill=\"'+(done8?RED:'#aaa')+'\"');\n  low+=tx(X0+199,LT+23,'◀','font-size=\"16\" fill=\"#7b68b5\"')+tx(X0+629,LT+23,'▶','font-size=\"16\" fill=\"#7b68b5\"');\n  // 256 の列（Co）\n  const coDone=done8, co=d.Co;\n  low+=bg(X0+216,LT,44,RH,coDone?(co?'#fde3e3':'#fff'):'#f4f4f4')+tx(X0+238,LT+23,coDone?co:'?',`font-size=\"16\" font-weight=\"800\" fill=\"${coDone?(co?RED:'#333'):'#aaa'}\" ${coDone&&co?'text-decoration=\"line-through\"':''}`);\n  low+=`<rect x=\"${X0+238-19}\" y=\"${LT+RH+5}\" width=\"38\" height=\"20\" rx=\"10\" fill=\"${done8&&co?'#fde3e3':'#eee'}\"/>`+tx(X0+238,LT+RH+19,'256',`font-size=\"12\" font-weight=\"700\" fill=\"${done8&&co?RED:'#999'}\"`);\n  for(let k=0;k<8;k++){\n    const i=7-k, dn=i<ripple, v=d.s[i], cx=BX+k*44+22, sx=100+k*105;\n    low+=bg(BX+k*44,LT,44,RH,dn?(v?'#ffd23f':'#fff'):'#f4f4f4')+tx(cx,LT+23,dn?v:'?',`font-size=\"16\" font-weight=\"800\" fill=\"${dn?(v?RED:'#333'):'#bbb'}\"`);\n    { const cur=i===ripple&&ripple<8, fill=dn?'#ffd23f':cur?'#fff36b':'#eee', st=cur?RED:'transparent';\n      low+=`<g class=\"wdot\" data-r=\"${i+1}\" style=\"cursor:pointer\"><title>${W[k]}の位まで計算<\/title><rect x=\"${cx-19}\" y=\"${LT+RH+5}\" width=\"38\" height=\"20\" rx=\"10\" fill=\"${fill}\" stroke=\"${st}\" stroke-width=\"2\"/>${tx(cx,LT+RH+19,W[k],`font-size=\"12\" font-weight=\"700\" fill=\"${dn||cur?'#333':'#999'}\"`)}<\/g>`;\n      if(cur) low+=`<rect x=\"${BX+k*44+1}\" y=\"${LT+1}\" width=\"42\" height=\"${RH-2}\" fill=\"none\" stroke=\"${RED}\" stroke-width=\"3\"/>`; }\n    lw+=`<path d=\"M${sx} ${CT+338} C${sx} ${CT+390} ${cx} ${LT-50} ${cx} ${LT-2}\" fill=\"none\" stroke=\"${dn?(v?RED:WIRE):'#ccc'}\" stroke-width=\"${dn?(v?3.5:2.5):2}\" ${dn?'':'stroke-dasharray=\"5 5\"'} stroke-linecap=\"round\" marker-end=\"url(#${dn?(v?'smR':'smK'):'smG'})\"/>`;\n  }\n  lw+=`<path d=\"M22 ${CT+338} C22 ${CT+390} ${X0+238} ${LT-50} ${X0+238} ${LT-2}\" fill=\"none\" stroke=\"${coDone?(co?RED:WIRE):'#ccc'}\" stroke-width=\"${coDone?3:2}\" ${coDone?'':'stroke-dasharray=\"5 5\"'} stroke-linecap=\"round\" marker-end=\"url(#${coDone?(co?'smR':'smK'):'smG'})\"/>`;\n  const sb=[7,6,5,4,3,2,1,0].map(i=>i<ripple?d.s[i]:'?').join('');\n  low+=bg(X0+646,LT,132,RH,'#e8f0fd')+tx(X0+712,LT+24,sb,'font-size=\"18\" font-weight=\"800\" font-family=\"Menlo,Consolas,monospace\" letter-spacing=\"1\"');\n  if(done8&&co&&d.A>=d.B) low+=`<text x=\"${X0+788}\" y=\"${LT+16}\" font-size=\"12\" fill=\"${RED}\" font-weight=\"700\">Co（256）は<\/text><text x=\"${X0+788}\" y=\"${LT+31}\" font-size=\"12\" fill=\"${RED}\" font-weight=\"700\">捨てる<\/text>`;\n  return `<svg viewBox=\"0 0 935 ${LT+RH+34}\"><defs><marker id=\"ahR\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#e8452c\"/><\/marker><marker id=\"ahP\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#7b68b5\"/><\/marker><marker id=\"smR\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\"><path d=\"M0 1L10 5L0 9Z\" fill=\"#e8452c\"/><\/marker><marker id=\"smK\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\"><path d=\"M0 1L10 5L0 9Z\" fill=\"#444\"/><\/marker><marker id=\"smG\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\"><path d=\"M0 1L10 5L0 9Z\" fill=\"#ccc\"/><\/marker><\/defs>${top}${wires}<g transform=\"translate(0,${CT})\">${bands}${h}<\/g>${lw}${low}<\/svg>`;\n}\n\n\nfunction wideTable(rows,opt={}){\n  const nine=!!opt.nine;\n  const c9h=nine?'<th class=\"c9\" rowspan=\"2\">256<\/th>':'<th class=\"c9 blank\" rowspan=\"2\"><\/th>';\n  const c9=(v,cls='')=>nine?`<td class=\"c9 ${cls}\">${v}<\/td>`:'<td class=\"c9 blank\"><\/td>';\n  const dataRow=r=>{\n    const b8=r.b8||0, bits8=r.bits.slice().reverse().join(''), bitsTxt=(nine&&b8)?`<span class=\"b9wrap\"><span class=\"b9\">1<\/span>${bits8}<\/span>`:bits8;\n    return `<tr class=\"${r.gray?'gray ':''}${r.sum?'sumline':''}\"><td class=\"lab\" style=\"${r.labRed?'color:#e8452c;':''}${r.labSmall?'font-size:13px;padding:0 2px;':''}\">${r.lab}<\/td><td class=\"decol\"${r.decRed?' style=\"color:#e8452c\"':''}>${r.dec}<\/td><td class=\"arr\">▶<\/td>${c9(b8?'1':'', b8?'over':'')}${[7,6,5,4,3,2,1,0].map(i=>`<td class=\"${r.bits[i]?'one ':''}${r.hl?r.hl(i):(r.bits[i]?'flip':'')}\">${r.bits[i]}<\/td>`).join('')}<td class=\"arr\">▶<\/td><td class=\"bincol\">${bitsTxt}<\/td><td class=\"tagcell\">${r.tag||''}<\/td><\/tr>`;\n  };\n  return `<div class=\"tw\"><table class=\"wide\">\n    <colgroup><col style=\"width:110px\"><col style=\"width:72px\"><col style=\"width:34px\"><col style=\"width:44px\">${'<col style=\"width:44px\">'.repeat(8)}<col style=\"width:34px\"><col style=\"width:132px\"><col style=\"width:110px\"><\/colgroup>\n    <tr><th rowspan=\"2\"><\/th><th class=\"decol\" rowspan=\"2\">10進数<\/th><th class=\"arr\" rowspan=\"2\"><\/th>${c9h}<th colspan=\"8\">2進数（各桁の重み）<\/th><th class=\"arr\" rowspan=\"2\"><\/th><th class=\"bincol\" rowspan=\"2\">2進数<\/th><th class=\"tagcell\" rowspan=\"2\"><\/th><\/tr>\n    <tr>${W.map(w=>`<th>${w}<\/th>`).join('')}<\/tr>\n    ${rows.map(r=>r.carry?`<tr class=\"carryrow\"><td class=\"seplab\">桁上がり<\/td><td><\/td><td><\/td>${nine?`<td class=\"cy\">${r.carry[8]?'1':''}<\/td>`:'<td><\/td>'}${[7,6,5,4,3,2,1,0].map(i=>`<td class=\"cy\">${r.carry[i]?'1':''}<\/td>`).join('')}<td><\/td><td><\/td><td><\/td><\/tr>`\n      :r.sep?`<tr class=\"seprow\"><td class=\"seplab\">${r.sep}<\/td><td><\/td><td><\/td><td><\/td>${[0,1,2,3,4,5,6,7].map(()=>'<td class=\"sepcell\">▼<\/td>').join('')}<td><\/td><td class=\"sepcell\">▼<\/td><td><\/td><\/tr>`\n      :dataRow(r)).join('')}\n  <\/table><\/div>`;\n}\n\n\n/* ---------- 各ステップ ---------- */\nfunction render(){\n  const d=calc();\n  res.textContent=d.A-d.B;\n  steps.innerHTML=STEPS.map((t,i)=>`<button class=\"${i===step?'on':''}\" data-s=\"${i}\">${t}<\/button>`).join('');\n  prev.disabled=step===0; next.disabled=step===STEPS.length-1;\n  let h='';\n  if(step===0){\n    h=`<h2>① A・Bを2進数に直す<\/h2>\n    <p>コンピュータの中では，数はすべて 0 と 1 で表されます。<b>各桁の重みを足すと<\/b>元の数になります。<\/p>\n    ${wideTable([{lab:'A',dec:d.A,bits:d.a},{lab:'B',dec:d.B,bits:d.b}])}\n    <p class=\"legend\">黄色のマスが 1 の桁です。<\/p>`;\n  }else if(step===1){\n    h=`<h2>② NOT B（1の補数）…Bの各ビットをNOT回路で反転する<\/h2>\n    <p>B の各ビットを NOT 回路に通すと，0 と 1 が入れかわります。<\/p>\n    ${wideTable([\n      {lab:'A',dec:d.A,bits:d.a,gray:true},\n      {lab:'B',dec:d.B,bits:d.b},\n      {sep:'NOT回路で反転'},\n      {lab:'NOT B',dec:d.NB,bits:d.nb,tag:'1の補数',labRed:true}\n    ])}\n    <p style=\"margin-top:14px\"><b>B ＋ NOT B は，必ず 11111111<sub>(2)<\/sub> ＝ 255<sub>(10)<\/sub> になる。<\/b>（どの桁も 0＋1 か 1＋0 になるから）<\/p>\n    <div class=\"defs\">\n      <span class=\"dn\">${d.NB}<sub>(10)<\/sub><\/span><span>（<b>1の補数<\/b>）は，B に足すと<\/span><span>1桁増えない最大の数<\/span><span class=\"dv\">11111111<sub>(2)<\/sub><\/span><span>になる数。<\/span>\n    <\/div>`;\n  }else if(step===2||step===3){\n    const tc=d.NB+1, tot=d.A+tc, over=tot>=256;\n    const tcb=[0,1,2,3,4,5,6,7].map(i=>(tc>>i)&1), cy=[0];\n    for(let i=0;i<8;i++){ cy[i+1]=(d.nb[i]&&(i===0?1:cy[i]))?1:0; }\n    const cyIn=[0,1,2,3,4,5,6,7].map(i=>i===0?0:cy[i]);\n    const sb=[0,1,2,3,4,5,6,7].map(i=>(tot>>i)&1), cyS=[0];\n    for(let i=0;i<8;i++){ const t=d.a[i]+tcb[i]+cyS[i]; cyS[i+1]=t>>1; }\n    const part1=`<h2>③ NOT B＋1（2の補数）…1の補数（NOT B）に1を足す<\/h2>\n    <p>1の補数（NOT B）に1を足します。1の位から順に計算し，桁上がりがあれば上の桁に送ります。<\/p>\n    ${wideTable([\n      {lab:'A',dec:d.A,bits:d.a,gray:true},\n      {lab:'B',dec:d.B,bits:d.b,gray:true},\n      {carry:cyIn},\n      {lab:'NOT B',dec:d.NB,bits:d.nb,tag:'1の補数'},\n      {lab:'＋1',dec:1,bits:[1,0,0,0,0,0,0,0]},\n      {lab:'NOT B ＋ 1',dec:tc,bits:tcb,sum:true,tag:'2の補数',labRed:true}\n    ])}\n    <p style=\"margin-top:14px\"><b>B ＋（NOT B＋1）は，必ず 100000000<sub>(2)<\/sub> ＝ 256<sub>(10)<\/sub> になる。<\/b>（11111111<sub>(2)<\/sub> に 1 を足すと 1桁増えるから）<\/p>\n    <div class=\"defs\">\n      <span class=\"dn\">${d.NB+1}<sub>(10)<\/sub><\/span><span>（<b>2の補数<\/b>）は，B に足すと<\/span><span>1桁増える最小の数<\/span><span class=\"dv\">100000000<sub>(2)<\/sub><\/span><span>になる数。（＝ 1の補数 ＋ 1）<\/span>\n    <\/div>\n    `;\n    const part2=`<h2>④ A＋NOT B＋1（A−B）…Aに2の補数を足し，はみ出た桁を捨てる<\/h2>\n    <p>Aに2の補数（NOT B＋1）を足します。1の位から順に計算し，256の桁（9桁目）にはみ出した1は捨てます。<\/p>\n    ${wideTable([\n      {carry:cyS},\n      {lab:'A',dec:d.A,bits:d.a,b8:0},\n      {lab:'B',dec:d.B,bits:d.b,gray:true},\n      {lab:'NOT B',dec:d.NB,bits:d.nb,gray:true,tag:'1の補数'},\n      {lab:'＋1',dec:1,bits:[1,0,0,0,0,0,0,0],gray:true},\n      {lab:'NOT B ＋ 1',dec:tc,bits:tcb,b8:tc>>8,tag:'2の補数'},\n      {lab:'A＋NOT B＋1',labRed:true,labSmall:true,dec:tot,bits:sb,b8:tot>>8,sum:true,tag:over?'はみ出す':'はみ出しなし'},\n      ...(over?[{lab:'256 を捨てる',dec:tot-256,bits:sb,b8:0,hl:()=>'res',tag:'<span class=\"r\">答え<\/span>'}]:[])\n    ],{nine:true})}\n    <p style=\"margin-top:14px\">${over\n      ?`<b>A＋NOT B＋1 は，${tot}<sub>(10)<\/sub> ＝ ${tot.toString(2)}<sub>(2)<\/sub> になる。<\/b>（9桁目の1が256）<br>256（はみ出た9桁目）を捨てると ${bin(tot-256)}<sub>(2)<\/sub> ＝ ${tot-256}<sub>(10)<\/sub>。これが A − B の答え。`\n      :`<b>A＋NOT B＋1 は，${tot}<sub>(10)<\/sub> ＝ ${bin(tot)}<sub>(2)<\/sub> になる。<\/b>（9桁目がない）<br>はみ出しがないときは，A − B の答えはマイナス（⑤で説明）。`}<\/p>\n    <\/div>`;\n    h = step===2 ? part1 : part2;\n  }else if(step===4){\n    h=`<h2>①〜④ 全加算回路8個（8ビット）でイメージ…A＋NOT B＋1を計算する<\/h2>\n    <p>①〜④の計算を，1つの回路でまとめて行います。<br>③の＋1は一番下の全加算回路の Ci に1を入れて計算し，1の位から順に桁上がりを左へ送ります。<\/p>\n    <div class=\"player\">\n      <button id=\"bFirst\" aria-label=\"最初へ\">|◀<span>最初へ<\/span><\/button>\n      <button id=\"bBack\" aria-label=\"1桁戻る\">◀<span>1桁戻る<\/span><\/button>\n      <button id=\"bPlay\" class=\"play\" aria-label=\"自動再生\">${timer?'❚❚':'▶▶'}<span>${timer?'一時停止':'自動再生'}<\/span><\/button>\n      <button id=\"bFwd\" class=\"main\" aria-label=\"1桁進める\">▶<span>1桁進める<\/span><\/button>\n      <button id=\"bLast\" aria-label=\"最後へ\">▶|<span>最後へ<\/span><\/button>\n    <\/div>\n    <div class=\"prog\">\n\n      <p class=\"legend\" style=\"text-align:center;margin:0\">操作：ボタン，下の表の 1〜128，キーボードの ← → で，1桁ずつ進めたり戻したりできます。<\/p>\n    <\/div>\n    <div class=\"svgwrap\">${circuit(d)}<\/div>\n    <p class=\"legend\">赤い線は 1，黒い線は 0 を表します。<\/p>\n    `;\n  }else{\n    const neg=d.Co===0;\n    h=`<h2>⑤ 答え<\/h2>\n    <p>全加算回路の出力 S7〜S0 を読み取ります。はみ出した Co（256）は捨てます。<\/p>\n    ${wideTable([{lab:'答え',decRed:true,dec:d.R,bits:d.s,b8:d.Co,hl:()=>'res',tag:d.Co?'Co は捨てる':''}],{nine:true})}`;\n    if(!neg){\n      h+=`<div class=\"box big\">${d.A} − ${d.B} ＝ <span class=\"r\">${d.R}<\/span><br><span style=\"font-size:18px\">（2進数で ${bin(d.A)} − ${bin(d.B)} ＝ ${bin(d.R)}）<\/span><\/div>`;\n    }else{\n      h+=`<p>Co ＝ 0 のときは答えがマイナスです。${bin(d.R)} は −${256-d.R} を 2の補数で表したものです。<\/p>\n      <div class=\"box big\">${d.A} − ${d.B} ＝ <span class=\"r\">−${256-d.R}<\/span><\/div>`;\n    }\n    if(!neg) h+=`<div class=\"box\">つまり　<b>A − B ＝ A ＋（256 − B）− 256<\/b><br>「256 − B」は NOT 回路と ＋1 で，「− 256」ははみ出た桁を捨てることで，<b>引き算を使わずに<\/b>計算できます。<\/div>`;\n  }\n  panel.innerHTML=h;\n  if(step===4){\n    bFirst.disabled = bBack.disabled = ripple===0;\n    bFwd.disabled = bLast.disabled = ripple>=8;\n    bFirst.onclick=()=>{stop(); ripple=0; render();};\n    bBack.onclick=()=>{stop(); if(ripple>0){ripple--; render();}};\n    bFwd.onclick=()=>{stop(); if(ripple<8){ripple++; render();}};\n    bLast.onclick=()=>{stop(); ripple=8; render();};\n    panel.querySelectorAll('.wdot').forEach(g=>g.onclick=()=>{stop(); ripple=+g.dataset.r; render();});\n    bPlay.onclick=()=>{\n      if(timer){ stop(); render(); return; }\n      if(ripple>=8) ripple=0;\n      timer=setInterval(()=>{ ripple++; if(ripple>=8) stop(); render(); },700);\n      render();\n    };\n  }\n}\nfunction stop(){ if(timer){clearInterval(timer); timer=null;} }\nsteps.onclick=e=>{const b=e.target.closest('button'); if(!b)return; stop(); step=+b.dataset.s; render();};\nprev.onclick=()=>{stop(); if(step>0){step--; render();}};\nnext.onclick=()=>{stop(); if(step===4) ripple=8; if(step<STEPS.length-1){step++; render();}};\ndocument.addEventListener('keydown',e=>{\n  if(step!==4 || e.target.tagName==='INPUT') return;\n  if(e.key==='ArrowRight'&&ripple<8){stop();ripple++;render();}\n  if(e.key==='ArrowLeft'&&ripple>0){stop();ripple--;render();}\n});\n[inA,inB].forEach(el=>el.addEventListener('input',()=>{stop(); ripple=0; render();}));\n[inA,inB].forEach(el=>el.addEventListener('change',()=>{const v=String(clamp(el.value)); if(el.value!==v){el.value=v; render();}}));\nrender();\n<\/script>\n<\/body>\n<\/html>\n", f_addsub8: "<!DOCTYPE html>\n<html lang=\"ja\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>演算回路で引き算（8ビット）<\/title>\n<style>\n:root{--purple:#7b68b5;--red:#e8452c;--blue:#2f6fd6}\n*{box-sizing:border-box}\nbody{margin:0;padding:16px;background:#f5f5f5;color:#333;\n  font-family:\"Hiragino Kaku Gothic ProN\",\"Hiragino Sans\",\"Noto Sans JP\",\"Yu Gothic\",Meiryo,sans-serif}\n.wrap{max-width:1000px;margin:0 auto}\nh1{font-size:22px;margin:4px 0 4px}\n.lead{margin:0 0 14px;line-height:1.7}\n.card{background:#fff;border:2px solid #d8d8d8;border-radius:8px;padding:16px 20px;margin-bottom:14px}\n.inputs{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font-size:18px;font-weight:700}\n.inputs input{width:90px;font-size:22px;font-weight:700;padding:4px 8px;border:2px solid #d46a6a;border-radius:6px;background:#fde3e3;text-align:center;font-family:inherit}\n.inputs .op{font-size:26px}\n.inputs .hint{font-size:13px;font-weight:400;color:#777}\n.steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}\n.steps button{border:2px solid var(--purple);background:#fff;color:var(--purple);border-radius:20px;padding:6px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}\n.steps button.on{background:var(--purple);color:#fff}\n.nav{display:flex;justify-content:space-between;margin:0 0 14px}\n.nav button{border:2px solid #888;background:#fff;border-radius:6px;padding:8px 16px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}\n.nav button:disabled{opacity:.35;cursor:default}\nh2{font-size:18px;margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid var(--purple)}\n.panel p{line-height:1.8;margin:0 0 10px}\n.box{background:#fff9e6;border-radius:6px;padding:12px 16px;margin:10px 0;line-height:1.8}\n.tw{overflow-x:auto}\ntable{border-collapse:collapse;font-size:16px;margin:6px 0}\nth,td{border:1px solid #555;min-width:38px;height:34px;text-align:center;padding:0 4px;background:#fff}\nth{background:#e6d2ef;font-size:13px}\ntd.lab{min-width:96px;font-weight:700;background:#f4eef8;white-space:nowrap}\ntd.one{color:var(--red);font-weight:700}\ntd.flip{background:#fff36b}\ntd.res{background:#ffd23f;font-weight:700}\ntr.sumline td{border-top:3px solid #333}\n.big{font-size:28px;font-weight:800}\n.big .r{color:var(--red)}\nsvg{display:block;width:100%;height:auto;font-family:inherit}\n.legend{font-size:13px;color:#666}\n.player{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 8px}\n.player button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:86px;padding:8px 10px;border:2px solid #888;background:#fff;border-radius:8px;font-size:20px;font-weight:800;cursor:pointer;font-family:inherit;color:#444;touch-action:manipulation;-webkit-tap-highlight-color:transparent}\n.player button span{font-size:12px;font-weight:700}\n.player button.main{border-color:var(--red);color:var(--red);background:#fff5f3}\n.player button.play{border-color:var(--purple);color:var(--purple)}\n.player button:disabled{opacity:.3;cursor:default}\n.player button:not(:disabled):active{transform:translateY(2px)}\n.prog{margin:0 0 6px}\n@media(max-width:600px){.player{flex-wrap:nowrap;gap:4px}.player button{flex:1 1 0;min-width:0;font-size:16px;padding:6px 2px}.player button span{font-size:10px;white-space:nowrap}}\n.r{color:var(--red)}\ntd.decol,th.decol{min-width:64px;font-size:20px;font-weight:800;background:#e8f0fd}\nth.decol{font-size:13px}\ntd.arr,th.arr{border:none;background:transparent;min-width:34px;font-size:18px;font-weight:800;color:var(--purple)}\ntd.bincol,th.bincol{min-width:110px;background:#e8f0fd;font-family:Menlo,Consolas,monospace;font-size:18px;font-weight:800;letter-spacing:1px}\nth.bincol{font-family:inherit;font-size:12px;letter-spacing:0;line-height:1.3}\ntr.gray td{color:#bbb !important;background:#f4f4f4 !important}\ntr.gray td.arr{background:transparent !important;color:#ddd !important}\ntable.wide tr.sumline td{border-top:3px solid #333}\ntable.wide tr.sumline td.arr{border-top:none}\ntr.seprow td{border:none !important;background:transparent !important;height:40px;padding:0}\ntd.sepcell{color:var(--purple);font-size:16px}\ntd.seplab{color:var(--purple);font-weight:800;font-size:13px;white-space:nowrap}\ntable.wide{table-layout:fixed;width:844px}\ntable.wide th,table.wide td{min-width:0 !important}\ntd.seplab{white-space:nowrap !important;overflow:visible;text-align:left;padding-left:8px !important}\n.badge{display:inline-block;vertical-align:middle;font-size:14px;font-weight:800;color:#fff;background:var(--purple);border-radius:14px;padding:3px 12px;margin-left:6px}\n.defs{display:grid;grid-template-columns:auto auto auto auto auto;gap:6px 10px;align-items:baseline;justify-content:start;margin:4px 0 0}\n.defs .dv{font-family:Menlo,Consolas,monospace;font-weight:700;text-align:right}\n.defs .dn{font-weight:800;color:var(--blue);text-align:right}\n@media(max-width:600px){.defs{font-size:13px;gap:4px 6px}}\n.result{display:inline-block;min-width:70px;padding:4px 12px;font-size:24px;font-weight:800;color:var(--red);border:2px solid var(--red);border-radius:6px;background:#fff;text-align:center}\n.inputs .hint{flex-basis:100%}\ntd.tagcell,th.tagcell{border:none !important;background:transparent !important;text-align:left;padding-left:10px;font-weight:800;color:var(--blue);white-space:nowrap}\ntr.gray td.tagcell{background:transparent !important}\ntr.carryrow td{border:none !important;background:transparent !important;height:40px;padding:0 0 2px;vertical-align:bottom}\ntd.cy{color:var(--red);font-weight:800;font-size:13px}\ntd.c9.blank,th.c9.blank{border:none !important;background:transparent !important}\nth.c9{background:#f6d5d0}\ntd.c9.over{color:var(--red);font-weight:800;background:#fde3e3;text-decoration:line-through}\ntable.wide tr.sumline td.c9.blank,table.wide tr.sumline td.tagcell{border-top:none !important}\ntd.res{background:#ffd23f;font-weight:800}\n.b9wrap{position:relative;display:inline-block}\n.b9{position:absolute;right:100%;margin-right:3px;color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}\n.svgwrap{overflow-x:auto}\n@media(max-width:700px){.svgwrap svg{min-width:760px}}\n.mode{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px}\n.mode button{border:2px solid var(--purple);background:#fff;color:var(--purple);border-radius:20px;padding:5px 16px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}\n.mode button.on{background:var(--purple);color:#fff}\n.mhint{font-size:12px;font-weight:400;color:#888}\ntd.c9.keep{color:var(--red);font-weight:800;background:#fde3e3}\n.b9.keep{text-decoration:none}\n#opsym{display:inline-block;width:1.2em;text-align:center;line-height:1}\nbody{background:#fff !important;padding:4px 0 8px !important}\nh1{display:none}\n.wrap{max-width:none}\n<\/style>\n<\/head>\n<body>\n<div class=\"wrap\">\n<h1>演算回路で引き算をしよう <span class=\"badge\">8ビット（0〜255）<\/span><\/h1>\n<p class=\"lead\">コンピュータは，<b>足し算も引き算も同じ全加算回路<\/b>で計算します。引き算は，Bを反転して1を足すことで足し算に変えます。<br>このページでは，数をすべて <b>8桁の2進数（8ビット）<\/b> で扱います。<\/p>\n\n<div class=\"card inputs\">\n  <div class=\"mode\" id=\"mode\"><button data-m=\"1\" class=\"on\">− 引き算<\/button><button data-m=\"0\">＋ 足し算<\/button><span class=\"mhint\">同じ回路で切りかえられます<\/span><\/div>\n  <label>A <input type=\"number\" id=\"inA\" min=\"0\" max=\"255\" value=\"45\"><\/label>\n  <span class=\"op\" id=\"opsym\">−<\/span>\n  <label>B <input type=\"number\" id=\"inB\" min=\"0\" max=\"255\" value=\"28\"><\/label>\n  <span class=\"op\">＝<\/span><span class=\"result\" id=\"res\"><\/span>\n  <span class=\"hint\">A，B には 0〜255 の整数を入れられます（最初は 45 − 28）。<\/span>\n<\/div>\n\n<div class=\"card\">\n  <div class=\"steps\" id=\"steps\"><\/div>\n  <div class=\"nav\"><button id=\"prev\">◀ 前へ<\/button><button id=\"next\">次へ ▶<\/button><\/div>\n  <div class=\"panel\" id=\"panel\"><\/div>\n<\/div>\n<\/div>\n\n<script>\nconst RED='#e8452c', WIRE='#444', BLUE='#2f6fd6';\nconst STEPS=['① A・Bを2進数に直す','② NOT B','③ NOT B＋1','④ A＋NOT B＋1','①〜④ 全加算回路でイメージ','⑤ 答え'];\nlet step=0, ripple=0, timer=null, SUB=1;\nconst LAB_ADD={0:'① A・Bを2進数に直す',4:'② 全加算回路でイメージ',5:'③ 答え'};\nconst pages=()=>SUB?[0,1,2,3,4,5]:[0,4,5];\nconst label=i=>SUB?STEPS[i]:LAB_ADD[i];\n\nconst clamp=v=>Math.max(0,Math.min(255,Math.round(Number(v)||0)));\nfunction calc(){\n  const A=clamp(inA.value), B=clamp(inB.value), NB=(~B)&255, X=SUB?NB:B;\n  const a=[],b=[],nb=[],xb=[],s=[],c=[SUB];\n  for(let i=0;i<8;i++){ a[i]=(A>>i)&1; b[i]=(B>>i)&1; nb[i]=(NB>>i)&1; xb[i]=(X>>i)&1;\n    const t=a[i]+xb[i]+c[i]; s[i]=t&1; c[i+1]=t>>1; }\n  const R=s.reduce((t,v,i)=>t+(v<<i),0);\n  return {A,B,NB,a,b,nb,xb,s,c,R,Co:c[8],T:c[8]*256+R};\n}\nconst bin=n=>n.toString(2).padStart(8,'0');\nconst W=[128,64,32,16,8,4,2,1];\n\n/* ---------- 回路図（全加算回路8個＋NOT回路8個） ---------- */\nfunction L(pts,on){return `<polyline points=\"${pts}\" fill=\"none\" stroke=\"${on?RED:WIRE}\" stroke-width=\"${on?4:3}\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>`;}\nfunction circuit(d){\n  let h='';\n  for(let i=0;i<8;i++){\n    const x=60+(7-i)*105, done=i<ripple, cur=i===ripple && ripple<8;\n    const ax=x+20, bx=x+60;\n    h+=`<text x=\"${ax}\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">A${i}<\/text>\n      <text x=\"${ax}\" y=\"36\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"${d.a[i]?RED:'#333'}\">${d.a[i]}<\/text>\n      <text x=\"${bx}\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\">B${i}<\/text>\n      <text x=\"${bx}\" y=\"36\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"${d.b[i]?RED:'#333'}\">${d.b[i]}<\/text>\n      ${L(`${ax},44 ${ax},150`,d.a[i])}${L(`${bx},44 ${bx},68`,d.b[i])}${L(`${bx+11},56 ${bx+11},68`,SUB)}<circle cx=\"${bx+11}\" cy=\"56\" r=\"3.5\" fill=\"${SUB?RED:WIRE}\"/>\n      <rect x=\"${bx-16}\" y=\"68\" width=\"34\" height=\"26\" rx=\"5\" fill=\"#fff\" stroke=\"#444\" stroke-width=\"2.5\"/>\n      <text x=\"${bx+1}\" y=\"85\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"800\" fill=\"#444\">XOR<\/text>\n      ${L(`${bx},94 ${bx},150`,d.xb[i])}\n      <text x=\"${bx+8}\" y=\"130\" font-size=\"13\" font-weight=\"800\" fill=\"${d.xb[i]?BLUE:'#999'}\">${d.xb[i]}<\/text>`;\n    // carry in\n    if(i===0) h+=`${L(`131,56 922,56 922,180 ${x+80},180`,SUB)}\n      <text x=\"900\" y=\"76\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"${SUB?RED:'#444'}\">SUB<\/text>\n      <text x=\"900\" y=\"93\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"${SUB?RED:'#444'}\">＝${SUB}<\/text>\n      <text x=\"898\" y=\"172\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7b68b5\">Ci<\/text>\n      <text x=\"898\" y=\"198\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#1b9e3e\">${SUB}<\/text>`;\n    // carry out\n    const co=d.c[i+1], coShow=done;\n    if(i<7) h+=`${L(`${x},180 ${x-25},180`,coShow&&co)}<text x=\"${x-12}\" y=\"172\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"${coShow?(co?RED:'#999'):'#bbb'}\">${coShow?co:'?'}<\/text>`;\n    else h+=`${L(`${x},180 22,180 22,272`,coShow&&co)}`;\n    h+=`<rect x=\"${x}\" y=\"150\" width=\"80\" height=\"60\" rx=\"5\" fill=\"${cur?'#fff36b':'#fff'}\" stroke=\"${cur?RED:'#444'}\" stroke-width=\"${cur?3.5:2.5}\"/>\n      <text x=\"${x+40}\" y=\"185\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\">全加算<\/text>\n      <text x=\"${x+5}\" y=\"164\" font-size=\"9\" fill=\"#777\">Co<\/text><text x=\"${x+75}\" y=\"164\" text-anchor=\"end\" font-size=\"9\" fill=\"#777\">Ci<\/text>\n      ${L(`${x+40},210 ${x+40},284`,done&&d.s[i])}\n      ${i===ripple-1?`<rect x=\"${x-10}\" y=\"214\" width=\"100\" height=\"34\" rx=\"4\" fill=\"#fff\" stroke=\"#ccc\" stroke-width=\"1\"/>\n        <text x=\"${x+40}\" y=\"228\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\"><tspan fill=\"${RED}\">A${i}<\/tspan><tspan fill=\"#555\">＋<\/tspan><tspan fill=\"${BLUE}\">${SUB?\"NOT B\":\"B\"}${i}<\/tspan><tspan fill=\"#555\">＋<\/tspan><tspan fill=\"#1b9e3e\">Ci<\/tspan><\/text>\n        <text x=\"${x+57}\" y=\"243\" text-anchor=\"end\" font-size=\"11\" font-weight=\"800\"><tspan fill=\"${RED}\">${d.a[i]}<\/tspan>＋<tspan fill=\"${BLUE}\">${d.xb[i]}<\/tspan>＋<tspan fill=\"#1b9e3e\">${d.c[i]}<\/tspan>＝<\/text>\n        <text x=\"${x+64}\" y=\"243\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7b68b5\">${d.c[i+1]}<\/text>\n        <text x=\"${x+75}\" y=\"243\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"${RED}\">${d.s[i]}<\/text>\n        <path d=\"M${x+75} 250 Q${x+75} 284 ${x+54} 291\" fill=\"none\" stroke=\"${RED}\" stroke-width=\"2\" marker-end=\"url(#ahR)\"/>\n        <text x=\"${x+80}\" y=\"276\" font-size=\"10\" font-weight=\"700\" fill=\"${RED}\">S${i}へ<\/text>\n        <path d=\"M${x+64} 250 C${x+64} 292 ${x-17} 292 ${x-17} 192\" fill=\"none\" stroke=\"#7b68b5\" stroke-width=\"2\" marker-end=\"url(#ahP)\"/>\n        <text x=\"${x+4}\" y=\"276\" text-anchor=\"end\" font-size=\"10\" font-weight=\"700\" fill=\"#7b68b5\">Coへ<\/text>`:''}\n      ${done&&d.s[i]?`<circle cx=\"${x+40}\" cy=\"296\" r=\"18\" fill=\"#ffe14d\" opacity=\".45\"/>`:''}\n      <circle cx=\"${x+40}\" cy=\"296\" r=\"11\" fill=\"${done?(d.s[i]?'#ffd400':'#d0d0d0'):'#eee'}\" stroke=\"${done&&d.s[i]?'#b38f00':'#666'}\" stroke-width=\"2.5\"/>\n      <text x=\"${x+40}\" y=\"330\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\"><tspan fill=\"${BLUE}\">S${i}<\/tspan>:<tspan fill=\"${done?(d.s[i]?RED:'#333'):'#aaa'}\">${done?d.s[i]:'?'}<\/tspan><\/text>`;\n  }\n  const end=ripple>=8;\n  h+=`<text x=\"22\" y=\"292\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#888\">Co<\/text>\n    <text x=\"22\" y=\"310\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"${end?(d.Co?RED:'#333'):'#aaa'}\">${end?d.Co:'?'}<\/text>\n    <text x=\"22\" y=\"330\" text-anchor=\"middle\" font-size=\"11\" fill=\"#888\">${SUB?(d.A>=d.B?'捨てる':''):'256の桁'}<\/text>`;\n  // ① の表をそのままの大きさで置き，各桁から全加算回路へ線を広げてつなぐ\n  const X0=23, T=24, RH=34, BX=X0+260, CT=268; // CT: 回路の上端\n  const bg=(x,y,w,hh,fill)=>`<rect x=\"${x}\" y=\"${y}\" width=\"${w}\" height=\"${hh}\" fill=\"${fill}\" stroke=\"#555\" stroke-width=\"1\"/>`;\n  const tx=(x,y,t,o='')=>`<text x=\"${x}\" y=\"${y}\" text-anchor=\"middle\" ${o}>${t}<\/text>`;\n  let top=`<circle cx=\"28\" cy=\"13\" r=\"13\" fill=\"#7b68b5\"/><text x=\"28\" y=\"18\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\">①<\/text><text x=\"48\" y=\"18\" font-size=\"14\" font-weight=\"800\" fill=\"#7b68b5\">A・Bを2進数に直す<tspan font-weight=\"400\" fill=\"#777\" font-size=\"12\">（全加算回路の外：入力装置・プログラム）<\/tspan><\/text>`;\n  // 見出し\n  top+=bg(X0,T,110,RH*2,'#e6d2ef')+bg(X0+110,T,72,RH*2,'#e8f0fd')+tx(X0+146,T+38,'10進数','font-size=\"13\" font-weight=\"700\"');\n  top+=bg(BX,T,352,RH,'#e6d2ef')+tx(BX+176,T+22,'2進数（各桁の重み）','font-size=\"13\" font-weight=\"700\"');\n  W.forEach((w,k)=>{ top+=bg(BX+k*44,T+RH,44,RH,'#e6d2ef')+tx(BX+k*44+22,T+RH+22,w,'font-size=\"13\" font-weight=\"700\"'); });\n  top+=bg(X0+646,T,132,RH*2,'#e8f0fd')+tx(X0+712,T+38,'2進数','font-size=\"13\" font-weight=\"700\"');\n  // A・B の行\n  [['A',d.a,d.A],['B',d.b,d.B]].forEach(([lab,bits,dec],r)=>{\n    const y=T+RH*2+r*RH;\n    top+=bg(X0,y,110,RH,'#f4eef8')+tx(X0+55,y+23,lab,'font-size=\"16\" font-weight=\"800\"');\n    top+=bg(X0+110,y,72,RH,'#e8f0fd')+tx(X0+146,y+25,dec,'font-size=\"20\" font-weight=\"800\"');\n    top+=tx(X0+199,y+23,'▶','font-size=\"16\" fill=\"#7b68b5\"')+tx(X0+629,y+23,'▶','font-size=\"16\" fill=\"#7b68b5\"');\n    for(let k=0;k<8;k++){ const i=7-k, v=bits[i];\n      top+=bg(BX+k*44,y,44,RH,v?'#fff36b':'#fff')+tx(BX+k*44+22,y+23,v,`font-size=\"16\" font-weight=\"${v?800:400}\" fill=\"${v?RED:'#333'}\"`); }\n    top+=bg(X0+646,y,132,RH,'#e8f0fd')+tx(X0+712,y+24,bin(dec),'font-size=\"18\" font-weight=\"800\" font-family=\"Menlo,Consolas,monospace\" letter-spacing=\"1\"');\n  });\n  // 表の各桁 → 全加算回路の入力へ（A は左寄り，B は右寄りから出す）\n  const yA=T+RH*3-5, yB=T+RH*4, yEnd=CT+2;\n  let wires='';\n  for(let k=0;k<8;k++){\n    const i=7-k, ax=80+k*105, bx=120+k*105, sa=BX+k*44+10, sb=BX+k*44+34;\n    wires+=`<path d=\"M${sa} ${yA} L${sa} ${yB} C${sa} ${yB+55} ${ax} ${yEnd-55} ${ax} ${yEnd}\" fill=\"none\" stroke=\"${d.a[i]?RED:WIRE}\" stroke-width=\"${d.a[i]?3:2}\" stroke-linecap=\"round\"/>`;\n    wires+=`<path d=\"M${sb} ${yB-5} L${sb} ${yB} C${sb} ${yB+55} ${bx} ${yEnd-55} ${bx} ${yEnd}\" fill=\"none\" stroke=\"${d.b[i]?RED:WIRE}\" stroke-width=\"${d.b[i]?3:2}\" stroke-linecap=\"round\"/><circle cx=\"${sb}\" cy=\"${yB-5}\" r=\"2\" fill=\"${d.b[i]?RED:WIRE}\"/>`;\n    wires+=`<circle cx=\"${sa}\" cy=\"${yA}\" r=\"2\" fill=\"${d.a[i]?RED:WIRE}\"/>`;\n  }\n  const mark=(x,y,n,c,cap)=>`<circle cx=\"${x}\" cy=\"${y}\" r=\"13\" fill=\"${c}\"/><text x=\"${x}\" y=\"${y+5}\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\">${n}<\/text><text x=\"${x}\" y=\"${y+28}\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"${c}\">${cap}<\/text>`;\n  const C2='#2f6fd6', C3='#d98a00', C4='#1b7f3b';\n  const bands=!SUB?'':`\n    <rect x=\"52\" y=\"60\" width=\"830\" height=\"80\" rx=\"10\" fill=\"${C2}\" fill-opacity=\".06\" stroke=\"${C2}\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/>\n    ${mark(28,100,'②',C2,'')}\n    <rect x=\"52\" y=\"146\" width=\"830\" height=\"70\" rx=\"10\" fill=\"${C4}\" fill-opacity=\".06\" stroke=\"${C4}\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/>\n    ${mark(28,160,'④',C4,'')}\n    <rect x=\"884\" y=\"140\" width=\"48\" height=\"66\" rx=\"8\" fill=\"${C3}\" fill-opacity=\".08\" stroke=\"${C3}\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n    ${mark(908,116,'③',C3,'')}`;\n  // 下の表（上の表と同じ列）：各桁の和 S が線で転記される\n  const LT=CT+440, done8=ripple>=8;\n  let low='', lw='';\n  // 見出し（行の名前・10進数・256・2進数）\n  low+=bg(X0,LT,110,RH,'#f4eef8')+tx(X0+55,LT+23,'答え','font-size=\"14\" font-weight=\"800\"');\n  low+=bg(X0+110,LT,72,RH,'#e8f0fd')+tx(X0+146,LT+25,done8?(SUB?d.R:d.T):'?','font-size=\"20\" font-weight=\"800\" fill=\"'+(done8?RED:'#aaa')+'\"');\n  low+=tx(X0+199,LT+23,'◀','font-size=\"16\" fill=\"#7b68b5\"')+tx(X0+629,LT+23,'▶','font-size=\"16\" fill=\"#7b68b5\"');\n  // 256 の列（Co）\n  const coDone=done8, co=d.Co;\n  low+=bg(X0+216,LT,44,RH,coDone?(co?'#fde3e3':'#fff'):'#f4f4f4')+tx(X0+238,LT+23,coDone?co:'?',`font-size=\"16\" font-weight=\"800\" fill=\"${coDone?(co?RED:'#333'):'#aaa'}\" ${coDone&&co&&SUB?'text-decoration=\"line-through\"':''}`);\n  low+=`<rect x=\"${X0+238-19}\" y=\"${LT+RH+5}\" width=\"38\" height=\"20\" rx=\"10\" fill=\"${done8&&co?'#fde3e3':'#eee'}\"/>`+tx(X0+238,LT+RH+19,'256',`font-size=\"12\" font-weight=\"700\" fill=\"${done8&&co?RED:'#999'}\"`);\n  for(let k=0;k<8;k++){\n    const i=7-k, dn=i<ripple, v=d.s[i], cx=BX+k*44+22, sx=100+k*105;\n    low+=bg(BX+k*44,LT,44,RH,dn?(v?'#ffd23f':'#fff'):'#f4f4f4')+tx(cx,LT+23,dn?v:'?',`font-size=\"16\" font-weight=\"800\" fill=\"${dn?(v?RED:'#333'):'#bbb'}\"`);\n    { const cur=i===ripple&&ripple<8, fill=dn?'#ffd23f':cur?'#fff36b':'#eee', st=cur?RED:'transparent';\n      low+=`<g class=\"wdot\" data-r=\"${i+1}\" style=\"cursor:pointer\"><title>${W[k]}の位まで計算<\/title><rect x=\"${cx-19}\" y=\"${LT+RH+5}\" width=\"38\" height=\"20\" rx=\"10\" fill=\"${fill}\" stroke=\"${st}\" stroke-width=\"2\"/>${tx(cx,LT+RH+19,W[k],`font-size=\"12\" font-weight=\"700\" fill=\"${dn||cur?'#333':'#999'}\"`)}<\/g>`;\n      if(cur) low+=`<rect x=\"${BX+k*44+1}\" y=\"${LT+1}\" width=\"42\" height=\"${RH-2}\" fill=\"none\" stroke=\"${RED}\" stroke-width=\"3\"/>`; }\n    lw+=`<path d=\"M${sx} ${CT+338} C${sx} ${CT+390} ${cx} ${LT-50} ${cx} ${LT-2}\" fill=\"none\" stroke=\"${dn?(v?RED:WIRE):'#ccc'}\" stroke-width=\"${dn?(v?3.5:2.5):2}\" ${dn?'':'stroke-dasharray=\"5 5\"'} stroke-linecap=\"round\" marker-end=\"url(#${dn?(v?'smR':'smK'):'smG'})\"/>`;\n  }\n  lw+=`<path d=\"M22 ${CT+338} C22 ${CT+390} ${X0+238} ${LT-50} ${X0+238} ${LT-2}\" fill=\"none\" stroke=\"${coDone?(co?RED:WIRE):'#ccc'}\" stroke-width=\"${coDone?3:2}\" ${coDone?'':'stroke-dasharray=\"5 5\"'} stroke-linecap=\"round\" marker-end=\"url(#${coDone?(co?'smR':'smK'):'smG'})\"/>`;\n  const sb=[7,6,5,4,3,2,1,0].map(i=>i<ripple?d.s[i]:'?').join('');\n  low+=bg(X0+646,LT,132,RH,'#e8f0fd')+tx(X0+712,LT+24,sb,'font-size=\"18\" font-weight=\"800\" font-family=\"Menlo,Consolas,monospace\" letter-spacing=\"1\"');\n  if(done8&&co&&SUB&&d.A>=d.B) low+=`<text x=\"${X0+788}\" y=\"${LT+16}\" font-size=\"12\" fill=\"${RED}\" font-weight=\"700\">Co（256）は<\/text><text x=\"${X0+788}\" y=\"${LT+31}\" font-size=\"12\" fill=\"${RED}\" font-weight=\"700\">捨てる<\/text>`;\n  if(done8&&co&&!SUB) low+=`<text x=\"${X0+788}\" y=\"${LT+16}\" font-size=\"12\" fill=\"${RED}\" font-weight=\"700\">Co は256の桁<\/text><text x=\"${X0+788}\" y=\"${LT+31}\" font-size=\"12\" fill=\"${RED}\" font-weight=\"700\">（8ビットからあふれ）<\/text>`;\n  return `<svg viewBox=\"0 0 935 ${LT+RH+34}\"><defs><marker id=\"ahR\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#e8452c\"/><\/marker><marker id=\"ahP\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#7b68b5\"/><\/marker><marker id=\"smR\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\"><path d=\"M0 1L10 5L0 9Z\" fill=\"#e8452c\"/><\/marker><marker id=\"smK\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\"><path d=\"M0 1L10 5L0 9Z\" fill=\"#444\"/><\/marker><marker id=\"smG\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\"><path d=\"M0 1L10 5L0 9Z\" fill=\"#ccc\"/><\/marker><\/defs>${top}${wires}<g transform=\"translate(0,${CT})\">${bands}${h}<\/g>${lw}${low}<\/svg>`;\n}\n\n\nfunction wideTable(rows,opt={}){\n  const nine=!!opt.nine;\n  const c9h=nine?'<th class=\"c9\" rowspan=\"2\">256<\/th>':'<th class=\"c9 blank\" rowspan=\"2\"><\/th>';\n  const c9=(v,cls='')=>nine?`<td class=\"c9 ${cls}\">${v}<\/td>`:'<td class=\"c9 blank\"><\/td>';\n  const dataRow=r=>{\n    const b8=r.b8||0, bits8=r.bits.slice().reverse().join(''), bitsTxt=(nine&&b8)?`<span class=\"b9wrap\"><span class=\"b9${r.keep?' keep':''}\">1<\/span>${bits8}<\/span>`:bits8;\n    return `<tr class=\"${r.gray?'gray ':''}${r.sum?'sumline':''}\"><td class=\"lab\" style=\"${r.labRed?'color:#e8452c;':''}${r.labSmall?'font-size:13px;padding:0 2px;':''}\">${r.lab}<\/td><td class=\"decol\"${r.decRed?' style=\"color:#e8452c\"':''}>${r.dec}<\/td><td class=\"arr\">▶<\/td>${c9(b8?'1':'', b8?(r.keep?'keep':'over'):'')}${[7,6,5,4,3,2,1,0].map(i=>`<td class=\"${r.bits[i]?'one ':''}${r.hl?r.hl(i):(r.bits[i]?'flip':'')}\">${r.bits[i]}<\/td>`).join('')}<td class=\"arr\">▶<\/td><td class=\"bincol\">${bitsTxt}<\/td><td class=\"tagcell\">${r.tag||''}<\/td><\/tr>`;\n  };\n  return `<div class=\"tw\"><table class=\"wide\">\n    <colgroup><col style=\"width:110px\"><col style=\"width:72px\"><col style=\"width:34px\"><col style=\"width:44px\">${'<col style=\"width:44px\">'.repeat(8)}<col style=\"width:34px\"><col style=\"width:132px\"><col style=\"width:110px\"><\/colgroup>\n    <tr><th rowspan=\"2\"><\/th><th class=\"decol\" rowspan=\"2\">10進数<\/th><th class=\"arr\" rowspan=\"2\"><\/th>${c9h}<th colspan=\"8\">2進数（各桁の重み）<\/th><th class=\"arr\" rowspan=\"2\"><\/th><th class=\"bincol\" rowspan=\"2\">2進数<\/th><th class=\"tagcell\" rowspan=\"2\"><\/th><\/tr>\n    <tr>${W.map(w=>`<th>${w}<\/th>`).join('')}<\/tr>\n    ${rows.map(r=>r.carry?`<tr class=\"carryrow\"><td class=\"seplab\">桁上がり<\/td><td><\/td><td><\/td>${nine?`<td class=\"cy\">${r.carry[8]?'1':''}<\/td>`:'<td><\/td>'}${[7,6,5,4,3,2,1,0].map(i=>`<td class=\"cy\">${r.carry[i]?'1':''}<\/td>`).join('')}<td><\/td><td><\/td><td><\/td><\/tr>`\n      :r.sep?`<tr class=\"seprow\"><td class=\"seplab\">${r.sep}<\/td><td><\/td><td><\/td><td><\/td>${[0,1,2,3,4,5,6,7].map(()=>'<td class=\"sepcell\">▼<\/td>').join('')}<td><\/td><td class=\"sepcell\">▼<\/td><td><\/td><\/tr>`\n      :dataRow(r)).join('')}\n  <\/table><\/div>`;\n}\n\n\n/* ---------- 各ステップ ---------- */\nfunction render(){\n  const d=calc();\n  res.textContent=SUB?d.A-d.B:d.A+d.B; opsym.textContent=SUB?'－':'＋';\n  const P=pages();\n  steps.innerHTML=P.map(i=>`<button class=\"${i===step?'on':''}\" data-s=\"${i}\">${label(i)}<\/button>`).join('');\n  prev.disabled=step===P[0]; next.disabled=step===P[P.length-1];\n  let h='';\n  if(step===0){\n    h=`<h2>① A・Bを2進数に直す<\/h2>\n    <p>コンピュータの中では，数はすべて 0 と 1 で表されます。<b>各桁の重みを足すと<\/b>元の数になります。<\/p>\n    ${wideTable([{lab:'A',dec:d.A,bits:d.a},{lab:'B',dec:d.B,bits:d.b}])}\n    <p class=\"legend\">黄色のマスが 1 の桁です。<\/p>`;\n  }else if(step===1){\n    h=`<h2>② NOT B（1の補数）…Bの各ビットをNOT回路で反転する<\/h2>\n    <p>B の各ビットを NOT 回路に通すと，0 と 1 が入れかわります。<\/p>\n    ${wideTable([\n      {lab:'A',dec:d.A,bits:d.a,gray:true},\n      {lab:'B',dec:d.B,bits:d.b},\n      {sep:'NOT回路で反転'},\n      {lab:'NOT B',dec:d.NB,bits:d.nb,tag:'1の補数',labRed:true}\n    ])}\n    <p style=\"margin-top:14px\"><b>B ＋ NOT B は，必ず 11111111<sub>(2)<\/sub> ＝ 255<sub>(10)<\/sub> になる。<\/b>（どの桁も 0＋1 か 1＋0 になるから）<\/p>\n    <div class=\"defs\">\n      <span class=\"dn\">${d.NB}<sub>(10)<\/sub><\/span><span>（<b>1の補数<\/b>）は，B に足すと<\/span><span>1桁増えない最大の数<\/span><span class=\"dv\">11111111<sub>(2)<\/sub><\/span><span>になる数。<\/span>\n    <\/div>`;\n  }else if(step===2||step===3){\n    const tc=d.NB+1, tot=d.A+tc, over=tot>=256;\n    const tcb=[0,1,2,3,4,5,6,7].map(i=>(tc>>i)&1), cy=[0];\n    for(let i=0;i<8;i++){ cy[i+1]=(d.nb[i]&&(i===0?1:cy[i]))?1:0; }\n    const cyIn=[0,1,2,3,4,5,6,7].map(i=>i===0?0:cy[i]);\n    const sb=[0,1,2,3,4,5,6,7].map(i=>(tot>>i)&1), cyS=[0];\n    for(let i=0;i<8;i++){ const t=d.a[i]+tcb[i]+cyS[i]; cyS[i+1]=t>>1; }\n    const part1=`<h2>③ NOT B＋1（2の補数）…1の補数（NOT B）に1を足す<\/h2>\n    <p>1の補数（NOT B）に1を足します。1の位から順に計算し，桁上がりがあれば上の桁に送ります。<\/p>\n    ${wideTable([\n      {lab:'A',dec:d.A,bits:d.a,gray:true},\n      {lab:'B',dec:d.B,bits:d.b,gray:true},\n      {carry:cyIn},\n      {lab:'NOT B',dec:d.NB,bits:d.nb,tag:'1の補数'},\n      {lab:'＋1',dec:1,bits:[1,0,0,0,0,0,0,0]},\n      {lab:'NOT B ＋ 1',dec:tc,bits:tcb,sum:true,tag:'2の補数',labRed:true}\n    ])}\n    <p style=\"margin-top:14px\"><b>B ＋（NOT B＋1）は，必ず 100000000<sub>(2)<\/sub> ＝ 256<sub>(10)<\/sub> になる。<\/b>（11111111<sub>(2)<\/sub> に 1 を足すと 1桁増えるから）<\/p>\n    <div class=\"defs\">\n      <span class=\"dn\">${d.NB+1}<sub>(10)<\/sub><\/span><span>（<b>2の補数<\/b>）は，B に足すと<\/span><span>1桁増える最小の数<\/span><span class=\"dv\">100000000<sub>(2)<\/sub><\/span><span>になる数。（＝ 1の補数 ＋ 1）<\/span>\n    <\/div>\n    `;\n    const part2=`<h2>④ A＋NOT B＋1（A−B）…Aに2の補数を足し，はみ出た桁を捨てる<\/h2>\n    <p>Aに2の補数（NOT B＋1）を足します。1の位から順に計算し，256の桁（9桁目）にはみ出した1は捨てます。<\/p>\n    ${wideTable([\n      {carry:cyS},\n      {lab:'A',dec:d.A,bits:d.a,b8:0},\n      {lab:'B',dec:d.B,bits:d.b,gray:true},\n      {lab:'NOT B',dec:d.NB,bits:d.nb,gray:true,tag:'1の補数'},\n      {lab:'＋1',dec:1,bits:[1,0,0,0,0,0,0,0],gray:true},\n      {lab:'NOT B ＋ 1',dec:tc,bits:tcb,b8:tc>>8,tag:'2の補数'},\n      {lab:'A＋NOT B＋1',labRed:true,labSmall:true,dec:tot,bits:sb,b8:tot>>8,sum:true,tag:over?'はみ出す':'はみ出しなし'},\n      ...(over?[{lab:'256 を捨てる',dec:tot-256,bits:sb,b8:0,hl:()=>'res',tag:'<span class=\"r\">答え<\/span>'}]:[])\n    ],{nine:true})}\n    <p style=\"margin-top:14px\">${over\n      ?`<b>A＋NOT B＋1 は，${tot}<sub>(10)<\/sub> ＝ ${tot.toString(2)}<sub>(2)<\/sub> になる。<\/b>（9桁目の1が256）<br>256（はみ出た9桁目）を捨てると ${bin(tot-256)}<sub>(2)<\/sub> ＝ ${tot-256}<sub>(10)<\/sub>。これが A − B の答え。`\n      :`<b>A＋NOT B＋1 は，${tot}<sub>(10)<\/sub> ＝ ${bin(tot)}<sub>(2)<\/sub> になる。<\/b>（9桁目がない）<br>はみ出しがないときは，A − B の答えはマイナス（⑤で説明）。`}<\/p>\n    <\/div>`;\n    h = step===2 ? part1 : part2;\n  }else if(step===4){\n    h=SUB?`<h2>①〜④ 全加算回路8個（8ビット）でイメージ…A＋NOT B＋1を計算する<\/h2>\n    <p>①〜④の計算を，1つの回路でまとめて行います。<br>SUB＝1 なので，XOR回路が B を反転し（NOT B），一番下の Ci にも1が入ります（③の＋1）。1の位から順に桁上がりを左へ送ります。<\/p>`\n    :`<h2>② 全加算回路8個（8ビット）でイメージ…A＋Bを計算する<\/h2>\n    <p>全加算回路8個で A＋B を計算します。<br>SUB＝0 なので，XOR回路は B をそのまま通し，一番下の Ci は0です。1の位から順に桁上がりを左へ送ります。<\/p>`;\n    h+=`\n    <div class=\"player\">\n      <button id=\"bFirst\" aria-label=\"最初へ\">|◀<span>最初へ<\/span><\/button>\n      <button id=\"bBack\" aria-label=\"1桁戻る\">◀<span>1桁戻る<\/span><\/button>\n      <button id=\"bPlay\" class=\"play\" aria-label=\"自動再生\">${timer?'❚❚':'▶▶'}<span>${timer?'一時停止':'自動再生'}<\/span><\/button>\n      <button id=\"bFwd\" class=\"main\" aria-label=\"1桁進める\">▶<span>1桁進める<\/span><\/button>\n      <button id=\"bLast\" aria-label=\"最後へ\">▶|<span>最後へ<\/span><\/button>\n    <\/div>\n    <div class=\"prog\">\n\n      <p class=\"legend\" style=\"text-align:center;margin:0\">操作：ボタン，下の表の 1〜128，キーボードの ← → で，1桁ずつ進めたり戻したりできます。<\/p>\n    <\/div>\n    <div class=\"svgwrap\">${circuit(d)}<\/div>\n    <p class=\"legend\">赤い線は 1，黒い線は 0 を表します。<br>XOR回路は，SUB＝1 のとき B を反転し（NOT回路と同じ），SUB＝0 のとき B をそのまま通します。<\/p>\n    `;\n  }else if(!SUB){\n    h=`<h2>③ 答え<\/h2>\n    <p>全加算回路の出力 S7〜S0 を読み取ります。足し算では，Co は 256 の桁になります。<\/p>\n    ${wideTable([{lab:'答え',decRed:true,dec:d.T,bits:d.s,b8:d.Co,keep:true,hl:()=>'res',tag:d.Co?'Co は256の桁':''}],{nine:true})}`;\n    if(d.Co) h+=`<p>Co ＝ 1：答えが 256 以上になり，8ビット（S7〜S0）だけでは表せません（<b>オーバーフロー<\/b>）。<\/p>`;\n    h+=`<div class=\"box big\">${d.A} ＋ ${d.B} ＝ <span class=\"r\">${d.T}<\/span><br><span style=\"font-size:18px\">（2進数で ${bin(d.A)} ＋ ${bin(d.B)} ＝ ${d.Co?d.T.toString(2):bin(d.R)}）<\/span><\/div>\n    <div class=\"box\">足し算は <b>SUB＝0<\/b>：XOR回路で B をそのまま通し，Ci＝0 で計算します。<br>引き算は <b>SUB＝1<\/b>：B を反転し，Ci＝1 で計算します。<b>同じ回路<\/b>で両方を計算できます。<\/div>`;\n  }else{\n    const neg=d.Co===0;\n    h=`<h2>⑤ 答え<\/h2>\n    <p>全加算回路の出力 S7〜S0 を読み取ります。はみ出した Co（256）は捨てます。<\/p>\n    ${wideTable([{lab:'答え',decRed:true,dec:d.R,bits:d.s,b8:d.Co,hl:()=>'res',tag:d.Co?'Co は捨てる':''}],{nine:true})}`;\n    if(!neg){\n      h+=`<div class=\"box big\">${d.A} − ${d.B} ＝ <span class=\"r\">${d.R}<\/span><br><span style=\"font-size:18px\">（2進数で ${bin(d.A)} − ${bin(d.B)} ＝ ${bin(d.R)}）<\/span><\/div>`;\n    }else{\n      h+=`<p>Co ＝ 0 のときは答えがマイナスです。${bin(d.R)} は −${256-d.R} を 2の補数で表したものです。<\/p>\n      <div class=\"box big\">${d.A} − ${d.B} ＝ <span class=\"r\">−${256-d.R}<\/span><\/div>`;\n    }\n    if(!neg) h+=`<div class=\"box\">つまり　<b>A − B ＝ A ＋（256 − B）− 256<\/b><br>「256 − B」は NOT 回路と ＋1 で，「− 256」ははみ出た桁を捨てることで，<b>引き算を使わずに<\/b>計算できます。<\/div>`;\n  }\n  panel.innerHTML=h;\n  if(step===4){\n    bFirst.disabled = bBack.disabled = ripple===0;\n    bFwd.disabled = bLast.disabled = ripple>=8;\n    bFirst.onclick=()=>{stop(); ripple=0; render();};\n    bBack.onclick=()=>{stop(); if(ripple>0){ripple--; render();}};\n    bFwd.onclick=()=>{stop(); if(ripple<8){ripple++; render();}};\n    bLast.onclick=()=>{stop(); ripple=8; render();};\n    panel.querySelectorAll('.wdot').forEach(g=>g.onclick=()=>{stop(); ripple=+g.dataset.r; render();});\n    bPlay.onclick=()=>{\n      if(timer){ stop(); render(); return; }\n      if(ripple>=8) ripple=0;\n      timer=setInterval(()=>{ ripple++; if(ripple>=8) stop(); render(); },700);\n      render();\n    };\n  }\n}\nfunction stop(){ if(timer){clearInterval(timer); timer=null;} }\nsteps.onclick=e=>{const b=e.target.closest('button'); if(!b)return; stop(); step=+b.dataset.s; render();};\nprev.onclick=()=>{stop(); const P=pages(), k=P.indexOf(step); if(k>0){step=P[k-1]; render();}};\nnext.onclick=()=>{stop(); if(step===4) ripple=8; const P=pages(), k=P.indexOf(step); if(k<P.length-1){step=P[k+1]; render();}};\nmode.onclick=e=>{const b=e.target.closest('button'); if(!b)return; stop(); SUB=+b.dataset.m;\n  mode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));\n  if(!pages().includes(step)) step=0; ripple=0; render();};\ndocument.addEventListener('keydown',e=>{\n  if(step!==4 || e.target.tagName==='INPUT') return;\n  if(e.key==='ArrowRight'&&ripple<8){stop();ripple++;render();}\n  if(e.key==='ArrowLeft'&&ripple>0){stop();ripple--;render();}\n});\n[inA,inB].forEach(el=>el.addEventListener('input',()=>{stop(); ripple=0; render();}));\n[inA,inB].forEach(el=>el.addEventListener('change',()=>{const v=String(clamp(el.value)); if(el.value!==v){el.value=v; render();}}));\nrender();\n<\/script>\n<\/body>\n<\/html>\n" };
