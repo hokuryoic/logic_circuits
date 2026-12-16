@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>論理回路シミュレーター</title>
+<style>
+:root{--purple:#7b68b5;}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:#f5f5f5;color:#333;
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;}
+.wrap{max-width:1000px;margin:0 auto}
+svg{font-family:inherit}
+details{background:#fff;border:2px solid #d8d8d8;border-radius:8px;margin-bottom:14px}
+summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 18px;cursor:pointer;
+  font-weight:700;font-size:17px;-webkit-tap-highlight-color:transparent;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary .toggle{margin-left:auto;font-weight:500;font-size:14px;color:#444;display:flex;align-items:center;gap:6px;white-space:nowrap}
+summary .chev{display:inline-block;transition:transform .2s;font-size:12px}
+details[open] summary .chev{transform:rotate(180deg)}
+details[open] summary{border-bottom:2px solid var(--purple);margin:0 18px;padding:12px 0}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:20px 22px 16px}
+@media(max-width:780px){
+  .body{grid-template-columns:minmax(0,1fr);padding:16px 12px}
+  .bd{white-space:normal;font-size:14px}
+  .bl{width:24px}
+  .btn.btn4{margin:0 2px 8px}
+  .bw{width:44px}
+  .info{padding:18px 14px}
+  table.calc{margin-left:18px;font-size:13px}
+  .info table.calc th,.info table.calc td{min-width:26px;padding:0 2px}
+  .info table.calc td:first-child,.info table.calc th:first-child{min-width:48px}
+  summary .toggle span.t{display:none}
+}
+.circuit svg{width:100%;max-width:420px;height:auto;display:block}
+.gate{position:relative;width:320px;height:150px;margin-top:14px}
+.gate svg{position:absolute;left:0;top:0}
+.btn{position:absolute;left:12px;width:44px;height:44px;border-radius:6px;border:2px solid #d46a6a;
+  background:#fde3e3;font-size:22px;font-weight:700;color:#333;box-shadow:0 3px 0 #d46a6a;cursor:pointer;
+  font-family:inherit;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background .15s}
+.btn.one{background:#ffb1b1}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #d46a6a}
+.inlabel{position:absolute;left:12px;width:44px;text-align:center;font-size:14px;font-weight:700}
+.info{background:#fff9e6;padding:22px 24px;border-radius:4px;align-self:start}
+.info p{margin:0 0 16px;line-height:1.75}
+table{border-collapse:collapse;font-size:15px;margin-left:24px}
+th,td{background:#fff}
+caption{white-space:nowrap;text-align:left;font-weight:700;font-size:13px;margin-bottom:4px;margin-left:-24px;padding-left:24px}
+th,td{border:1px solid #555;min-width:52px;height:32px;text-align:center;padding:0 6px}
+thead tr:first-child th{background:#e6d2ef}
+thead tr:nth-child(2) th{background:#ecdcf3;font-weight:500}
+tbody td{transition:background .15s}
+tr.hit td{background:#fff36b;font-weight:700}
+tr.hit td.out{background:#ffd23f}
+tr.hit td:first-child{position:relative}
+tr.hit td:first-child::before{content:"▶";position:absolute;left:-22px;top:50%;transform:translateY(-50%);color:#e03030;font-size:14px}
+.now{margin-top:14px;font-weight:700;font-size:15px}
+.now .v1{color:#e03030}
+.note{grid-column:1/-1;text-align:right;color:#e03030;font-size:14px;margin:0}
+.chip{display:inline-block;border:1.5px solid #d46a6a;background:#fde3e3;border-radius:4px;padding:0 6px;color:#333;font-weight:700}
+.ctitle{font-size:13px;font-weight:700;color:#666;margin:0 0 4px}
+.bitrows{margin:4px 0 10px}
+.br{display:flex;align-items:center}
+.bl{width:34px;font-weight:700;font-size:16px}
+.bw{width:46px;text-align:center;font-size:12px;color:#777}
+.btn.btn4{position:static;width:40px;height:40px;font-size:20px;margin:0 3px 8px}
+.bd{margin-left:10px;font-weight:700;font-size:16px;white-space:nowrap}
+.calcwrap{overflow-x:auto;padding-bottom:2px}
+table.calc th,table.calc td{min-width:40px}
+table.calc td:first-child,table.calc th:first-child{min-width:70px}
+tr.carry td{height:24px;font-size:13px;color:#e03030;font-weight:700;border-left:none;border-right:none;border-top:none;background:transparent}
+tr.carry td:first-child{color:#e03030;font-weight:500}
+tr.sumline td{border-top:3px solid #333}
+.now .warn{color:#c0392b}
+table.calc td.sbox{border-top:3px solid #2f6fd6;border-bottom:3px solid #2f6fd6}
+table.calc td.sl{border-left:3px solid #2f6fd6}
+table.calc td.sr{border-right:3px solid #2f6fd6}
+table.calc td.cobox{border:3px solid #e8452c}
+tr.names td{height:26px;font-size:13px;font-weight:700;border:none;background:transparent}
+tr.names td:first-child{color:#666;font-weight:500}
+tr.names td.ns{color:#2f6fd6}
+tr.names td.nco{color:#e8452c}
+tr.brk td{border:none;height:22px;padding:0;background:transparent}
+tr.brk td span.b{display:block;border:2px solid #2f6fd6;border-top:none;height:9px;margin:0 6px}
+tr.brk td span.t{display:block;font-size:12px;font-weight:700;color:#2f6fd6;padding-top:3px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+const WIRE = '#444', CUR = '#e8452c';
+const col = on => on ? CUR : WIRE;
+
+/* ---------- 描画ヘルパー ---------- */
+function L(pts, on){
+  return `<polyline points="${pts}" fill="none" stroke="${col(on)}" stroke-width="${on?5:4}" stroke-linejoin="round" stroke-linecap="round"/>`;
+}
+function dot(x,y,on){ return `<circle cx="${x}" cy="${y}" r="5" fill="${col(on)}"/>`; }
+function sw(x1,x2,y,closed,on){
+  const len = x2-x1;
+  const tx = closed ? x2 : x1 + len*Math.cos(Math.PI/6);
+  const ty = closed ? y  : y  - len*Math.sin(Math.PI/6);
+  return `<line x1="${x1}" y1="${y}" x2="${tx}" y2="${ty}" stroke="${col(on)}" stroke-width="${on?5:4}" stroke-linecap="round"/>
+  <circle cx="${x1}" cy="${y}" r="4.5" fill="#fff" stroke="${col(on)}" stroke-width="3"/>
+  <circle cx="${x2}" cy="${y}" r="4.5" fill="#fff" stroke="${col(on)}" stroke-width="3"/>`;
+}
+function swLabel(x,y,name,closed,anchor='middle'){
+  return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="15" font-weight="700">
+    <tspan fill="#333">${name} </tspan><tspan fill="${closed?'#e8452c':'#999'}">${closed?'ON':'OFF'}</tspan></text>`;
+}
+function battery(x,y){
+  return `<line x1="${x-18}" y1="${y}" x2="${x+18}" y2="${y}" stroke="#333" stroke-width="3"/>
+  <line x1="${x-10}" y1="${y+10}" x2="${x+10}" y2="${y+10}" stroke="#333" stroke-width="6"/>
+  <text x="${x+24}" y="${y+10}" font-size="12" fill="#666">電池</text>`;
+}
+function lamp(x,y,on){
+  const cy = y+20;
+  let g = '';
+  if(on){
+    g += `<circle cx="${x}" cy="${cy}" r="36" fill="#ffe14d" opacity=".25"/>
+          <circle cx="${x}" cy="${cy}" r="25" fill="#ffe14d" opacity=".45"/>`;
+    [0,30,150,180,210,330].forEach(a=>{
+      const r = a*Math.PI/180;
+      g += `<line x1="${x+28*Math.cos(r)}" y1="${cy+28*Math.sin(r)}" x2="${x+40*Math.cos(r)}" y2="${cy+40*Math.sin(r)}" stroke="#f0b400" stroke-width="3" stroke-linecap="round"/>`;
+    });
+  }
+  g += `<rect x="${x-11}" y="${y}" width="22" height="40" rx="3" fill="${on?'#ffd400':'#d0d0d0'}" stroke="${on?'#b38f00':'#555'}" stroke-width="2.5"/>`;
+  if(!on) g += `<rect x="${x-7}" y="${y+22}" width="14" height="14" fill="#888"/>`;
+  return g;
+}
+function lampLabel(x,y,name='ランプL'){
+  return `<text x="${x}" y="${y}" font-size="14">${name}</text><text x="${x-4}" y="${y+20}" font-size="14">（出力）</text>`;
+}
+
+/* ---------- スイッチ回路 ---------- */
+function andCircuit(s){
+  const on = s.A && s.B;
+  return `<svg viewBox="0 0 400 205">
+    ${L("40,100 40,50 90,50",on)}${L("150,50 200,50",on)}${L("260,50 300,50 300,85",on)}
+    ${L("300,125 300,170 40,170 40,110",on)}
+    ${battery(40,100)}
+    ${sw(90,150,50,s.A,on)}${sw(200,260,50,s.B,on)}
+    ${swLabel(120,18,'A',s.A)}${swLabel(230,18,'B',s.B)}
+    <text x="175" y="98" text-anchor="middle" font-size="14">スイッチ（入力）</text>
+    <text x="175" y="118" text-anchor="middle" font-size="12" fill="#666">直列つなぎ</text>
+    ${lamp(300,85,on)}${lampLabel(342,100)}
+  </svg>`;
+}
+function orCircuit(s){
+  const on = s.A || s.B;
+  return `<svg viewBox="0 0 400 210">
+    ${L("40,120 40,82 90,82",on)}${L("90,50 90,115",on)}
+    ${L("90,50 110,50",s.A)}${L("170,50 230,50",s.A)}
+    ${L("90,115 110,115",s.B)}${L("170,115 230,115",s.B)}
+    ${L("230,50 230,115",on)}${L("230,82 300,82 300,100",on)}
+    ${L("300,140 300,190 40,190 40,130",on)}
+    ${sw(110,170,50,s.A,s.A)}${sw(110,170,115,s.B,s.B)}
+    ${swLabel(140,18,'A',s.A)}${swLabel(140,84,'B',s.B)}
+    ${dot(90,82,on)}${dot(230,82,on)}
+    ${battery(40,120)}
+    <text x="160" y="150" text-anchor="middle" font-size="12" fill="#666">並列つなぎ</text>
+    ${lamp(300,100,on)}${lampLabel(342,115)}
+  </svg>`;
+}
+function notCircuit(s){
+  const lampOn = !s.A;
+  return `<svg viewBox="0 0 400 205">
+    ${L("40,105 40,50 80,50",true)}${L("130,50 210,50",true)}
+    ${L("210,50 300,50 300,90",lampOn)}${L("300,130 300,180 210,180",lampOn)}
+    ${L("210,180 40,180 40,115",true)}
+    ${L("210,50 210,85",s.A)}${L("210,135 210,180",s.A)}
+    <g transform="rotate(90 210 85)">${sw(210,260,85,s.A,s.A)}</g>
+    <rect x="80" y="41" width="50" height="18" fill="#fff" stroke="${CUR}" stroke-width="3"/>
+    <text x="105" y="32" text-anchor="middle" font-size="12" fill="#666">抵抗</text>
+    ${dot(210,50,true)}${dot(210,180,true)}
+    ${swLabel(196,115,'A',s.A,'end')}
+    <text x="196" y="135" text-anchor="end" font-size="11" fill="#666">ONで電流が</text>
+    <text x="196" y="150" text-anchor="end" font-size="11" fill="#666">こちらを通る</text>
+    ${battery(40,105)}
+    ${lamp(300,90,lampOn)}${lampLabel(342,105)}
+  </svg>`;
+}
+const ORP  = (x,y)=>`M${x} ${y} Q${x+15} ${y+25} ${x} ${y+50} Q${x+30} ${y+50} ${x+60} ${y+25} Q${x+30} ${y} ${x} ${y} Z`;
+const ANDP = (x,y)=>`M${x} ${y} H${x+25} A25 25 0 0 1 ${x+25} ${y+50} H${x} Z`;
+function smallLamp(x,y,on,name,sub){
+  return `${on?`<circle cx="${x}" cy="${y}" r="20" fill="#ffe14d" opacity=".4"/>`:''}
+  <circle cx="${x}" cy="${y}" r="12" fill="${on?'#ffd400':'#d0d0d0'}" stroke="${on?'#b38f00':'#555'}" stroke-width="2.5"/>
+  <text x="${x-24}" y="${y+6}" text-anchor="end" font-size="16" font-weight="700">${name}</text>
+  <text x="${x}" y="${y+32}" text-anchor="middle" font-size="11" fill="#666">${sub}</text>`;
+}
+function halfCircuit(s){
+  const A=s.A, B=s.B, o=A|B, a1=A&B, n=1-a1, S=o&n, C=a1;
+  const gate = 'fill="#fff" stroke="#444" stroke-width="3"';
+  return `<svg viewBox="0 0 470 225">
+    <text x="14" y="43" font-size="16" font-weight="700">A</text>
+    <text x="14" y="189" font-size="16" font-weight="700">B</text>
+    ${L("32,37 120,37",A)}${L("70,37 70,157 126,157",A)}${dot(70,37,A)}
+    ${L("32,183 126,183",B)}${L("95,183 95,63 120,63",B)}${dot(95,183,B)}
+    ${L("170,50 382,50",a1)}${L("200,50 200,110 220,110",a1)}${dot(200,50,a1)}
+    ${L("264,110 285,110 285,144 300,144",n)}
+    ${L("180,170 300,170",o)}
+    ${L("350,157 382,157",S)}
+    <path d="${ANDP(120,25)}" ${gate}/>
+    <path d="${ORP(120,145)}" ${gate}/>
+    <path d="M220 92 L254 110 L220 128 Z" ${gate}/><circle cx="259" cy="110" r="5" ${gate}/>
+    <path d="${ANDP(300,132)}" ${gate}/>
+    <text x="142" y="54" text-anchor="middle" font-size="11" fill="#777">AND</text>
+    <text x="146" y="174" text-anchor="middle" font-size="11" fill="#777">OR</text>
+    <text x="232" y="114" text-anchor="middle" font-size="9" fill="#777">NOT</text>
+    <text x="322" y="161" text-anchor="middle" font-size="11" fill="#777">AND</text>
+    ${smallLamp(430,50,C,'C','桁上がり')}
+    ${smallLamp(430,157,S,'S','和（1の位）')}
+  </svg>`;
+}
+
+/* ---------- 追加の回路 ---------- */
+const G = 'fill="#fff" stroke="#444" stroke-width="3"';
+const andG = (x,y)=>`<path d="${ANDP(x,y)}" ${G}/>`;
+const orG  = (x,y)=>`<path d="${ORP(x,y)}" ${G}/>`;
+const xorG = (x,y)=>`<path d="M${x-8} ${y} Q${x+7} ${y+25} ${x-8} ${y+50}" fill="none" stroke="#444" stroke-width="3"/>${orG(x,y)}`;
+const gLabel = (x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="11" fill="#777">${t}</text>`;
+
+// 切り替えスイッチ（上が0，下が1）
+function spdt(cx,cy,dir,pos,on){
+  const tx = cx+dir*50, t0 = cy-20, t1 = cy+20, ty = pos ? t1 : t0;
+  return `<line x1="${cx}" y1="${cy}" x2="${tx}" y2="${ty}" stroke="${col(on)}" stroke-width="${on?5:4}" stroke-linecap="round"/>
+  <circle cx="${cx}" cy="${cy}" r="4.5" fill="#fff" stroke="${col(on)}" stroke-width="3"/>
+  <circle cx="${tx}" cy="${t0}" r="4.5" fill="#fff" stroke="${col(on&&!pos)}" stroke-width="3"/>
+  <circle cx="${tx}" cy="${t1}" r="4.5" fill="#fff" stroke="${col(on&&pos)}" stroke-width="3"/>
+  <text x="${tx}" y="${t0-9}" text-anchor="middle" font-size="11" fill="#888">0</text>
+  <text x="${tx}" y="${t1+19}" text-anchor="middle" font-size="11" fill="#888">1</text>`;
+}
+function valLabel(x,y,name,v){
+  return `<text x="${x}" y="${y}" text-anchor="middle" font-size="15" font-weight="700">${name} = <tspan fill="${v?'#e8452c':'#333'}">${v}</tspan></text>`;
+}
+function stairCircuit(s,cross){
+  const on = cross ? (s.A!==s.B) : (s.A===s.B);
+  const t = cross
+    ? ["140,60 165,60 205,100 230,100", "140,100 165,100 205,60 230,60"]
+    : ["140,60 230,60", "140,100 230,100"];
+  return `<svg viewBox="0 0 430 215">
+    ${L("40,120 40,80 90,80",on)}${L(t[1-s.A],false)}${L(t[s.A],on)}
+    ${L("280,80 330,80 330,105",on)}${L("330,145 330,190 40,190 40,130",on)}
+    ${spdt(90,80,1,s.A,on)}${spdt(280,80,-1,s.B,on)}
+    ${valLabel(115,26,'A',s.A)}${valLabel(255,26,'B',s.B)}
+    <text x="185" y="152" text-anchor="middle" font-size="12" fill="#666">${cross?'配線が交差している':'配線はまっすぐ'}</text>
+    <text x="185" y="172" text-anchor="middle" font-size="12" fill="#666">切り替えスイッチ（上が0，下が1）</text>
+    ${battery(40,120)}${lamp(330,105,on)}${lampLabel(372,120)}
+  </svg>`;
+}
+const xorCircuit  = s=>stairCircuit(s,true);
+const xnorCircuit = s=>stairCircuit(s,false);
+
+function nandCircuit(s){
+  const by = s.A && s.B, lampOn = !by;
+  return `<svg viewBox="0 0 400 205">
+    ${L("40,105 40,50 80,50",true)}${L("130,50 210,50",true)}
+    ${L("210,50 300,50 300,90",lampOn)}${L("300,130 300,180 210,180",lampOn)}
+    ${L("210,180 40,180 40,115",true)}
+    ${L("210,50 210,65",by)}${L("210,105 210,125",by)}${L("210,165 210,180",by)}
+    <g transform="rotate(90 210 65)">${sw(210,250,65,s.A,by)}</g>
+    <g transform="rotate(90 210 125)">${sw(210,250,125,s.B,by)}</g>
+    <rect x="80" y="41" width="50" height="18" fill="#fff" stroke="${CUR}" stroke-width="3"/>
+    <text x="105" y="32" text-anchor="middle" font-size="12" fill="#666">抵抗</text>
+    ${dot(210,50,true)}${dot(210,180,true)}
+    ${swLabel(196,90,'A',s.A,'end')}${swLabel(196,150,'B',s.B,'end')}
+    <text x="125" y="120" text-anchor="middle" font-size="11" fill="#666">直列つなぎ</text>
+    ${battery(40,105)}${lamp(300,90,lampOn)}${lampLabel(342,105)}
+  </svg>`;
+}
+function norCircuit(s){
+  const lampOn = !(s.A || s.B), mid = s.B || lampOn;
+  return `<svg viewBox="0 0 470 205">
+    ${L("40,105 40,50 80,50",true)}${L("130,50 190,50",true)}${L("190,50 250,50",mid)}
+    ${L("250,50 360,50 360,90",lampOn)}${L("360,130 360,180 250,180",lampOn)}
+    ${L("250,180 190,180",mid)}${L("190,180 40,180 40,115",true)}
+    ${L("190,50 190,90",s.A)}${L("190,140 190,180",s.A)}
+    ${L("250,50 250,90",s.B)}${L("250,140 250,180",s.B)}
+    <g transform="rotate(90 190 90)">${sw(190,240,90,s.A,s.A)}</g>
+    <g transform="rotate(90 250 90)">${sw(250,300,90,s.B,s.B)}</g>
+    <rect x="80" y="41" width="50" height="18" fill="#fff" stroke="${CUR}" stroke-width="3"/>
+    <text x="105" y="32" text-anchor="middle" font-size="12" fill="#666">抵抗</text>
+    ${dot(190,50,true)}${dot(190,180,true)}${dot(250,50,mid)}${dot(250,180,mid)}
+    ${swLabel(176,120,'A',s.A,'end')}${swLabel(284,110,'B',s.B,'start')}
+    <text x="220" y="200" text-anchor="middle" font-size="11" fill="#666">並列つなぎ</text>
+    ${battery(40,105)}${lamp(360,90,lampOn)}${lampLabel(402,105)}
+  </svg>`;
+}
+function half2Circuit(s){
+  const A=s.A, B=s.B, C=A&B, S=A^B;
+  return `<svg viewBox="0 0 470 225">
+    <text x="14" y="43" font-size="16" font-weight="700">A</text>
+    <text x="14" y="189" font-size="16" font-weight="700">B</text>
+    ${L("32,37 200,37",A)}${L("90,37 90,157 203,157",A)}${dot(90,37,A)}
+    ${L("32,183 203,183",B)}${L("120,183 120,63 200,63",B)}${dot(120,183,B)}
+    ${L("250,50 382,50",C)}${L("266,170 382,170",S)}
+    ${andG(200,25)}${xorG(206,145)}
+    ${gLabel(222,54,'AND')}${gLabel(232,174,'XOR')}
+    ${smallLamp(430,50,C,'C','桁上がり')}
+    ${smallLamp(430,170,S,'S','和（1の位）')}
+  </svg>`;
+}
+function haBox(x,y){
+  return `<rect x="${x}" y="${y}" width="80" height="80" rx="5" ${G}/>
+  <text x="${x+36}" y="${y+37}" text-anchor="middle" font-size="12" font-weight="700">半加算</text>
+  <text x="${x+36}" y="${y+54}" text-anchor="middle" font-size="12" font-weight="700">回路</text>
+  <text x="${x+74}" y="${y+24}" text-anchor="end" font-size="11" fill="#777">C</text>
+  <text x="${x+74}" y="${y+64}" text-anchor="end" font-size="11" fill="#777">S</text>`;
+}
+function fullCircuit(s){
+  const A=s.A, B=s.B, Ci=s.Ci, s1=A^B, c1=A&B, S=s1^Ci, c2=s1&Ci, Co=c1|c2;
+  return `<svg viewBox="0 0 470 225">
+    <text x="14" y="46" font-size="15" font-weight="700">A</text>
+    <text x="14" y="86" font-size="15" font-weight="700">B</text>
+    <text x="10" y="176" font-size="15" font-weight="700">Ci</text>
+    ${L("32,40 70,40",A)}${L("32,80 70,80",B)}${L("36,170 200,170",Ci)}
+    ${L("150,80 175,80 175,130 200,130",s1)}
+    ${L("150,40 300,40 300,60 326,60",c1)}
+    ${L("280,130 305,130 305,86 326,86",c2)}
+    ${L("380,73 390,73",Co)}${L("280,170 390,170",S)}
+    ${haBox(70,20)}${haBox(200,110)}${orG(320,48)}${gLabel(346,77,'OR')}
+    ${smallLamp(440,73,Co,'Co','桁上がり')}
+    ${smallLamp(440,170,S,'S','和（1の位）')}
+  </svg>`;
+}
+
+function hsubCircuit(s){
+  const A=s.A, B=s.B, nA=1-A, Bo=nA&B, o=A|B, a1=A&B, n=1-a1, D=o&n;
+  return `<svg viewBox="0 0 470 265">
+    <text x="14" y="43" font-size="16" font-weight="700">A</text>
+    <text x="14" y="249" font-size="16" font-weight="700">B</text>
+    ${L("32,37 130,37",A)}${L("70,37 70,217 130,217",A)}${L("70,117 136,117",A)}${dot(70,37,A)}${dot(70,117,A)}
+    ${L("32,243 130,243",B)}${L("100,243 100,63 200,63",B)}${L("100,143 136,143",B)}${dot(100,243,B)}${dot(100,143,B)}
+    ${L("170,37 200,37",nA)}${L("250,50 382,50",Bo)}
+    ${L("190,130 300,130",o)}
+    ${L("180,230 205,230 205,170 225,170",a1)}
+    ${L("274,170 285,170 285,156 300,156",n)}
+    ${L("350,143 382,143",D)}
+    <path d="M130 22 L160 37 L130 52 Z" ${G}/><circle cx="165" cy="37" r="5" ${G}/>
+    ${andG(200,25)}${orG(130,105)}${andG(130,205)}
+    <path d="M225 152 L259 170 L225 188 Z" ${G}/><circle cx="264" cy="170" r="5" ${G}/>
+    ${andG(300,118)}
+    ${gLabel(143,16,'NOT')}${gLabel(222,54,'AND')}${gLabel(156,134,'OR')}${gLabel(152,234,'AND')}
+    ${gLabel(237,174,'NOT').replace('font-size="11"','font-size="9"')}${gLabel(322,147,'AND')}
+    ${smallLamp(430,50,Bo,'Bo','借り（ボロー）')}
+    ${smallLamp(430,143,D,'D','差')}
+  </svg>`;
+}
+
+/* ---------- 論理ゲート表示 ---------- */
+function bigOut(x,y,label,val){
+  return `<text x="${x}" y="${y}" text-anchor="middle" font-size="14" font-weight="700">${label}</text>
+  <text x="${x}" y="${y+46}" text-anchor="middle" font-size="44" font-weight="800" fill="${val?CUR:'#333'}">${val}</text>`;
+}
+function gateSVG(type,s,out){
+  const g = 'fill="#fff" stroke="#444" stroke-width="4"';
+  let h = '';
+  if(type==='and'){
+    h = `${L("58,45 120,45",s.A)}${L("58,105 120,105",s.B)}${L("220,75 252,75",out.L)}
+      <path d="M120 25 H170 A50 50 0 0 1 170 125 H120 Z" ${g}/>${bigOut(282,40,'L',out.L)}`;
+  }else if(type==='or'){
+    h = `${L("58,45 126,45",s.A)}${L("58,105 126,105",s.B)}${L("225,75 252,75",out.L)}
+      <path d="M115 25 Q145 75 115 125 Q185 125 225 75 Q185 25 115 25 Z" ${g}/>${bigOut(282,40,'L',out.L)}`;
+  }else if(type==='not'){
+    h = `${L("58,75 120,75",s.A)}${L("216,75 252,75",out.L)}
+      <path d="M120 35 L200 75 L120 115 Z" ${g}/><circle cx="208" cy="75" r="8" ${g}/>${bigOut(282,40,'L',out.L)}`;
+  }else if(type==='xor' || type==='xnor'){
+    const nb = type==='xnor';
+    h = `${L("58,45 114,45",s.A)}${L("58,105 114,105",s.B)}${L(nb?"241,75 256,75":"225,75 256,75",out.L)}
+      <path d="M105 25 Q135 75 105 125" fill="none" stroke="#444" stroke-width="4"/>
+      <path d="M115 25 Q145 75 115 125 Q185 125 225 75 Q185 25 115 25 Z" ${g}/>
+      ${nb?`<circle cx="233" cy="75" r="8" ${g}/>`:''}${bigOut(286,40,'L',out.L)}`;
+  }else if(type==='nand'){
+    h = `${L("58,45 120,45",s.A)}${L("58,105 120,105",s.B)}${L("236,75 256,75",out.L)}
+      <path d="M120 25 H170 A50 50 0 0 1 170 125 H120 Z" ${g}/><circle cx="228" cy="75" r="8" ${g}/>${bigOut(286,40,'L',out.L)}`;
+  }else if(type==='nor'){
+    h = `${L("58,45 126,45",s.A)}${L("58,105 126,105",s.B)}${L("241,75 256,75",out.L)}
+      <path d="M115 25 Q145 75 115 125 Q185 125 225 75 Q185 25 115 25 Z" ${g}/><circle cx="233" cy="75" r="8" ${g}/>${bigOut(286,40,'L',out.L)}`;
+  }else{
+    const full = type==='full', sub = type==='hsub';
+    const c = full ? out.Co : sub ? out.Bo : out.C, cl = full ? 'Co' : sub ? 'Bo' : 'C';
+    const sv = sub ? out.D : out.S, sl = sub ? 'D' : 'S';
+    const ins = full
+      ? `${L("82,35 110,35",s.A)}${L("82,80 110,80",s.B)}${L("82,125 110,125",s.Ci)}`
+      : `${L("58,45 110,45",s.A)}${L("58,105 110,105",s.B)}`;
+    const name = full ? ['全加算','回路'] : sub ? ['半減算','回路'] : (type==='half2' ? ['半加算','回路②'] : ['半加算','回路①']);
+    h = `${ins}${L("220,45 250,45",c)}${L("220,105 250,105",sv)}
+      <rect x="110" y="${full?15:20}" width="110" height="${full?125:110}" rx="6" ${g}/>
+      <text x="165" y="70" text-anchor="middle" font-size="15" font-weight="700">${name[0]}</text>
+      <text x="165" y="92" text-anchor="middle" font-size="15" font-weight="700">${name[1]}</text>
+      <text x="258" y="40" font-size="13" font-weight="700">${cl}</text>
+      <text x="292" y="58" text-anchor="middle" font-size="34" font-weight="800" fill="${c?CUR:'#333'}">${c}</text>
+      <text x="258" y="100" font-size="13" font-weight="700">${sl}</text>
+      <text x="292" y="118" text-anchor="middle" font-size="34" font-weight="800" fill="${sv?CUR:'#333'}">${sv}</text>`;
+  }
+  const H = type==='full' ? 160 : 150;
+  return `<svg width="320" height="${H}" viewBox="0 0 320 ${H}">${h}</svg>`;
+}
+
+/* ---------- 見出しアイコン ---------- */
+const ICONS = {
+  and:`<svg width="56" height="32" viewBox="0 0 56 32"><g fill="none" stroke="#444" stroke-width="2.2"><path d="M0 10H14M0 22H14M42 16H56"/><path d="M14 3H28A13 13 0 0 1 28 29H14Z" fill="#fff"/></g></svg>`,
+  or:`<svg width="56" height="32" viewBox="0 0 56 32"><g fill="none" stroke="#444" stroke-width="2.2"><path d="M0 10H16M0 22H16M44 16H56"/><path d="M12 3Q20 16 12 29Q32 29 44 16Q32 3 12 3Z" fill="#fff"/></g></svg>`,
+  not:`<svg width="56" height="32" viewBox="0 0 56 32"><g fill="none" stroke="#444" stroke-width="2.2"><path d="M0 16H14M46 16H56"/><path d="M14 4L38 16L14 28Z" fill="#fff"/><circle cx="42" cy="16" r="3.5" fill="#fff"/></g></svg>`,
+  half:`<svg width="56" height="32" viewBox="0 0 56 32"><g fill="none" stroke="#444" stroke-width="2"><path d="M0 7H20M0 25H20M6 7V25M12 25V7M38 9H48M36 23H48"/><path d="M18 2Q23 9 18 16Q31 16 38 9Q31 2 18 2Z" fill="#fff"/><path d="M20 17H28A7 7 0 0 1 28 31H20Z" fill="#fff"/></g></svg>`,
+  hsub:`<svg width="56" height="32" viewBox="0 0 56 32"><g fill="none" stroke="#444" stroke-width="2"><path d="M0 9H14M0 23H14M42 10H56M42 22H56"/><rect x="14" y="2" width="28" height="28" rx="2" fill="#fff"/><path d="M22 16H34" stroke-width="3"/></g></svg>`,
+  add4:`<svg width="56" height="32" viewBox="0 0 56 32"><g fill="none" stroke="#444" stroke-width="2"><path d="M8 0V4M14 0V4M22 0V4M28 0V4M36 0V4M42 0V4M50 0V4M11 28V32M25 28V32M39 28V32"/><rect x="4" y="4" width="48" height="24" rx="2" fill="#fff"/></g><text x="28" y="21" text-anchor="middle" font-size="11" font-weight="700" fill="#444">4bit</text></svg>`,
+  xor:`<svg width="56" height="32" viewBox="0 0 56 32"><g fill="none" stroke="#444" stroke-width="2.2"><path d="M0 10H11M0 22H11M44 16H56"/><path d="M8 3Q16 16 8 29"/><path d="M12 3Q20 16 12 29Q32 29 44 16Q32 3 12 3Z" fill="#fff"/></g></svg>`,
+  half2:`<svg width="56" height="32" viewBox="0 0 56 32"><g fill="none" stroke="#444" stroke-width="2"><path d="M0 7H20M0 25H20M6 7V25M12 25V7M38 9H48M36 23H48"/><path d="M20 2H28A7 7 0 0 1 28 16H20Z" fill="#fff"/><path d="M16 17Q20 24 16 31"/><path d="M19 17Q23 24 19 31Q30 31 36 24Q30 17 19 17Z" fill="#fff"/></g></svg>`,
+  nand:`<svg width="56" height="32" viewBox="0 0 56 32"><g fill="none" stroke="#444" stroke-width="2.2"><path d="M0 10H12M0 22H12M47 16H56"/><path d="M12 3H24A13 13 0 0 1 24 29H12Z" fill="#fff"/><circle cx="41" cy="16" r="3.5" fill="#fff"/></g></svg>`,
+  nor:`<svg width="56" height="32" viewBox="0 0 56 32"><g fill="none" stroke="#444" stroke-width="2.2"><path d="M0 10H14M0 22H14M48 16H56"/><path d="M10 3Q18 16 10 29Q28 29 38 16Q28 3 10 3Z" fill="#fff"/><circle cx="42" cy="16" r="3.5" fill="#fff"/></g></svg>`,
+  xnor:`<svg width="56" height="32" viewBox="0 0 56 32"><g fill="none" stroke="#444" stroke-width="2.2"><path d="M0 10H9M0 22H9M48 16H56"/><path d="M6 3Q14 16 6 29"/><path d="M10 3Q18 16 10 29Q28 29 38 16Q28 3 10 3Z" fill="#fff"/><circle cx="42" cy="16" r="3.5" fill="#fff"/></g></svg>`,
+  full:`<svg width="56" height="32" viewBox="0 0 56 32"><g fill="none" stroke="#444" stroke-width="2"><path d="M0 7H14M0 16H14M0 25H14M42 10H56M42 22H56"/><rect x="14" y="2" width="28" height="28" rx="2" fill="#fff"/></g><text x="28" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#444">全</text></svg>`
+};
+
+/* ---------- 回路の定義 ---------- */
+const SECTIONS = [
+  {id:'and', title:'論理積回路(AND 回路)', tname:'AND 回路', inputs:['A','B'], outputs:['L'],
+   f:s=>({L:s.A&s.B}), circuit:andCircuit, ctitle:'スイッチ回路（直列）',
+   desc:'二つの入力と一つの出力をもつ回路で，二つの入力がともに1のときだけ，出力が1になる回路。'},
+  {id:'or', title:'論理和回路(OR 回路)', tname:'OR 回路', inputs:['A','B'], outputs:['L'],
+   f:s=>({L:s.A|s.B}), circuit:orCircuit, ctitle:'スイッチ回路（並列）',
+   desc:'二つの入力と一つの出力をもつ回路で，入力の少なくとも一方が1のとき，出力が1になる回路。'},
+  {id:'not', title:'否定回路(NOT 回路)', tname:'NOT 回路', inputs:['A'], outputs:['L'],
+   f:s=>({L:1-s.A}), circuit:notCircuit, ctitle:'スイッチ回路',
+   desc:'一つの入力と一つの出力をもつ回路で，入力が0のとき出力が1，入力が1のとき出力が0になる回路。入力を反転させる。'},
+  {id:'half', title:'半加算回路①', tname:'半加算回路', inputs:['A','B'], outputs:['C','S'],
+   f:s=>({C:s.A&s.B, S:s.A^s.B}), circuit:halfCircuit, ctitle:'内部の回路（論理回路の組み合わせ）',
+   desc:'1桁の2進数 A と B をたし算する回路。結果を，桁上がり C と 1の位 S の二つの出力で表す。C は AND 回路，S は OR・AND・NOT 回路の組み合わせでつくられる。'},
+  {id:'hsub', title:'半減算回路', tname:'半減算回路', inputs:['A','B'], outputs:['Bo','D'],
+   f:s=>({Bo:(1-s.A)&s.B, D:s.A^s.B}), circuit:hsubCircuit, ctitle:'内部の回路（論理回路の組み合わせ）',
+   desc:'1桁の2進数で A − B のひき算をする回路。結果を，上の桁から借りたかどうかを表す Bo（借り，ボロー）と，差 D の二つの出力で表す。D は半加算回路の S と同じ回路でつくられ，Bo は A が0で B が1のときだけ1になる（A を NOT 回路で反転させ，B と AND をとる）。'},
+  {id:'xor', title:'排他的論理和回路(XOR 回路)', tname:'XOR 回路', inputs:['A','B'], outputs:['L'],
+   f:s=>({L:s.A^s.B}), circuit:xorCircuit, ctitle:'スイッチ回路（切り替えスイッチ2個）',
+   desc:'二つの入力と一つの出力をもつ回路で，二つの入力が異なるときだけ，出力が1になる回路。切り替えスイッチを交差した配線でつなぐと，A と B の位置が異なるときだけランプが点灯する。'},
+  {id:'half2', title:'半加算回路②（XOR 回路を使用）', tname:'半加算回路', inputs:['A','B'], outputs:['C','S'],
+   f:s=>({C:s.A&s.B, S:s.A^s.B}), circuit:half2Circuit, ctitle:'内部の回路（AND 回路と XOR 回路）',
+   desc:'XOR 回路を使うと，半加算回路を AND 回路と XOR 回路の二つだけでつくることができる。1の位 S は A と B の XOR，桁上がり C は A と B の AND になる。真理値表は半加算回路①と同じ。'},
+  {id:'nand', title:'否定論理積回路(NAND 回路)', tname:'NAND 回路', inputs:['A','B'], outputs:['L'],
+   f:s=>({L:1-(s.A&s.B)}), circuit:nandCircuit, ctitle:'スイッチ回路（直列スイッチをランプと並列に接続）',
+   desc:'AND 回路の出力を NOT 回路で反転させた回路。二つの入力がともに1のときだけ，出力が0になる。'},
+  {id:'nor', title:'否定論理和回路(NOR 回路)', tname:'NOR 回路', inputs:['A','B'], outputs:['L'],
+   f:s=>({L:1-(s.A|s.B)}), circuit:norCircuit, ctitle:'スイッチ回路（並列スイッチをランプと並列に接続）',
+   desc:'OR 回路の出力を NOT 回路で反転させた回路。二つの入力がともに0のときだけ，出力が1になる。'},
+  {id:'xnor', title:'排他的論理否定和回路(XNOR 回路／同値回路)', tname:'XNOR 回路', inputs:['A','B'], outputs:['L'],
+   f:s=>({L:1-(s.A^s.B)}), circuit:xnorCircuit, ctitle:'スイッチ回路（切り替えスイッチ2個）',
+   desc:'XOR 回路の出力を反転させた回路。二つの入力が等しいとき，出力が1になる（同値回路）。切り替えスイッチをまっすぐな配線でつなぐと，A と B の位置が同じときにランプが点灯する（階段の照明と同じしくみ）。'},
+  {id:'full', title:'全加算回路', tname:'全加算回路', inputs:['A','B','Ci'], outputs:['Co','S'],
+   f:s=>{const t=s.A+s.B+s.Ci; return {Co:t>>1, S:t&1};}, circuit:fullCircuit, ctitle:'内部の回路（半加算回路2個と OR 回路）',
+   desc:'下の桁からの桁上がり Ci も含めて，1桁の2進数 A，B，Ci の三つをたし算する回路。結果を，上の桁への桁上がり Co と 1の位 S で表す。半加算回路二つと OR 回路でつくることができる。'},
+  {id:'add4', title:'4ビット加算回路（4ビットのコンピュータの加算器）', custom:true,
+   inputs:['A0','A1','A2','A3','B0','B1','B2','B3'], outputs:[],
+   desc:'全加算回路を4個横につないだ，4ビットの加算器。各桁の全加算回路から出た桁上がり Co が，一つ上の桁の Ci に入り，下の桁から順に伝わっていく。一番下の桁の Ci は0にしておく。4ビットで表せる数は 0〜15 で，答えが16以上になると一番上の桁から桁上がり Co が出る（オーバーフロー）。'}
+];
+
+/* ---------- 4ビット加算回路 ---------- */
+function carries(s){
+  const c=[0], S=[];
+  for(let i=0;i<4;i++){ const t=s['A'+i]+s['B'+i]+c[i]; S[i]=t&1; c[i+1]=t>>1; }
+  return {c,S};
+}
+function add4Circuit(s){
+  const {c,S} = carries(s);
+  let h = '';
+  for(let i=0;i<4;i++){
+    const x = 60+(3-i)*100, a=s['A'+i], b=s['B'+i];
+    h += `${L(`${x+20},40 ${x+20},90`,a)}${L(`${x+50},40 ${x+50},90`,b)}
+      <text x="${x+20}" y="30" text-anchor="middle" font-size="12" font-weight="700">A${i}:<tspan fill="${a?CUR:'#333'}">${a}</tspan></text>
+      <text x="${x+50}" y="30" text-anchor="middle" font-size="12" font-weight="700">B${i}:<tspan fill="${b?CUR:'#333'}">${b}</tspan></text>
+      ${L(`${x+35},150 ${x+35},186`,S[i])}`;
+    if(i===0) h += `${L(`${x+70},120 ${x+92},120`,0)}<text x="${x+97}" y="125" font-size="13" font-weight="700">0</text>`;
+    if(i<3) h += `${L(`${x},120 ${x-30},120`,c[i+1])}<text x="${x-15}" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="${c[i+1]?CUR:'#999'}">${c[i+1]}</text>`;
+    else h += `${L(`${x},120 25,120 25,186`,c[4])}`;
+    h += `<rect x="${x}" y="90" width="70" height="60" rx="5" ${G}/>
+      <text x="${x+35}" y="125" text-anchor="middle" font-size="11" font-weight="700">全加算</text>
+      <text x="${x+4}" y="104" font-size="9" fill="#777">Co</text>
+      <text x="${x+66}" y="104" text-anchor="end" font-size="9" fill="#777">Ci</text>
+      <text x="${x+35}" y="146" text-anchor="middle" font-size="9" fill="#777">S</text>
+      ${S[i]?`<circle cx="${x+35}" cy="198" r="20" fill="#ffe14d" opacity=".4"/>`:''}
+      <circle cx="${x+35}" cy="198" r="12" fill="${S[i]?'#ffd400':'#d0d0d0'}" stroke="${S[i]?'#b38f00':'#555'}" stroke-width="2.5"/>
+      <text x="${x+35}" y="232" text-anchor="middle" font-size="13" font-weight="700"><tspan fill="#2f6fd6">S${i}</tspan>:<tspan fill="${S[i]?CUR:'#333'}">${S[i]}</tspan></text>`;
+  }
+  h += `${c[4]?`<circle cx="25" cy="198" r="20" fill="#ffe14d" opacity=".4"/>`:''}
+    <circle cx="25" cy="198" r="12" fill="${c[4]?'#ffd400':'#d0d0d0'}" stroke="${c[4]?'#b38f00':'#555'}" stroke-width="2.5"/>
+    <text x="25" y="232" text-anchor="middle" font-size="13" font-weight="700"><tspan fill="#e8452c">Co</tspan>:<tspan fill="${c[4]?CUR:'#333'}">${c[4]}</tspan></text>`;
+  return `<svg viewBox="0 0 470 245">${h}</svg>`;
+}
+function add4Html(sec){
+  const row = (n)=>`<div class="br"><span class="bl">${n}</span>${[3,2,1,0].map(i=>`<button class="btn btn4" data-sec="${sec.id}" data-in="${n}${i}" aria-label="${n}${i}">0</button>`).join('')}<span class="bd" data-dec="${n}"></span></div>`;
+  return `<div class="body">
+    <div>
+      <p class="ctitle">入力（ボタンを押して2進数を入力）</p>
+      <div class="bitrows">
+        <div class="br"><span class="bl"></span>${['8','4','2','1'].map(w=>`<span class="bw">${w}の位</span>`).join('')}</div>
+        ${row('A')}${row('B')}
+      </div>
+      <p class="ctitle">内部の回路（全加算回路4個を横につないだもの）</p>
+      <div class="circuit"></div>
+    </div>
+    <div class="info"><p>${sec.desc}</p><div class="calcwrap"><table class="calc"><caption>筆算で確かめよう</caption><tbody></tbody></table></div><div class="now"></div></div>
+    <p class="note">※ <span class="chip">0</span> の入力ボタンを押すと，出力の確認ができます。</p>
+  </div>`;
+}
+function add4Update(sec, root){
+  const s = sec.state, {c,S} = carries(s);
+  const dec = n => [0,1,2,3].reduce((t,i)=>t+(s[n+i]<<i),0);
+  const A=dec('A'), B=dec('B'), R=A+B;
+  root.querySelector('.circuit').innerHTML = add4Circuit(s);
+  root.querySelectorAll('.btn').forEach(b=>{ const v=s[b.dataset.in]; b.textContent=v; b.classList.toggle('one',v===1); });
+  root.querySelector('[data-dec=A]').textContent = `＝ ${A}（10進数）`;
+  root.querySelector('[data-dec=B]').textContent = `＝ ${B}（10進数）`;
+  const bits = n=>[3,2,1,0].map(i=>`<td>${s[n+i]}</td>`).join('');
+  const cr = v=>`<td>${v?'1':''}</td>`;
+  root.querySelector('table.calc tbody').innerHTML =
+    `<tr><th>桁の<br>重み</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th><th>10<br>進数</th></tr>
+     <tr class="carry"><td>桁上がり</td>${cr(c[4])}${cr(c[3])}${cr(c[2])}${cr(c[1])}<td></td><td></td></tr>
+     <tr><td>A</td><td></td>${bits('A')}<td>${A}</td></tr>
+     <tr><td>＋ B</td><td></td>${bits('B')}<td>${B}</td></tr>
+     <tr class="hit sumline"><td>和</td><td class="out cobox">${c[4]}</td>${[3,2,1,0].map(i=>`<td class="out sbox${i===3?' sl':''}${i===0?' sr':''}">${S[i]}</td>`).join('')}<td>${R}</td></tr>
+     <tr class="names"><td>出力名</td><td class="nco">Co</td>${[3,2,1,0].map(i=>`<td class="ns">S${i}</td>`).join('')}<td></td></tr>
+     <tr class="brk"><td></td><td></td><td colspan="4"><span class="b"></span><span class="t">4ビットの答え（S3〜S0）</span></td><td></td></tr>`;
+  const sbits = [3,2,1,0].map(i=>S[i]).join('');
+  root.querySelector('.now').innerHTML = `いまの状態：${A} ＋ ${B} ＝ ${R}<br>（2進数で ${[3,2,1,0].map(i=>s['A'+i]).join('')} ＋ ${[3,2,1,0].map(i=>s['B'+i]).join('')} ＝ ${c[4]?'<span class="v1">1</span>':''}${sbits}）` +
+    (c[4] ? `<br><span class="warn">答えが16以上なので，4ビット（S3〜S0）では表しきれず，一番上の桁から桁上がり Co が出ました（オーバーフロー）。S3〜S0 だけを見ると ${R-16} になってしまいます。</span>` : '');
+}
+
+SECTIONS.forEach(sec=>{ sec.state = {}; sec.inputs.forEach(k=>sec.state[k]=0); });
+
+function rows(n){ const r=[]; for(let i=0;i<(1<<n);i++) r.push([...Array(n)].map((_,j)=>(i>>(n-1-j))&1)); return r; }
+
+function build(){
+  const app = document.getElementById('app');
+  app.innerHTML = SECTIONS.map((sec,i)=>{
+    if(sec.custom) return `<details id="sec-${sec.id}">
+      <summary>${ICONS[sec.id]}<span>${sec.title}</span>
+        <span class="toggle"><span class="t">解説と回路を表示する</span><span class="chev">▼</span></span></summary>
+      ${add4Html(sec)}</details>`;
+    const ins = sec.inputs, outs = sec.outputs;
+    const table = `<table><caption>${sec.tname}の真理値表</caption>
+      <thead><tr><th colspan="${ins.length}">入力</th><th colspan="${outs.length}">出力</th></tr>
+      <tr>${ins.map(k=>`<th>${k}</th>`).join('')}${outs.map(k=>`<th>${k}</th>`).join('')}</tr></thead>
+      <tbody>${rows(ins.length).map(r=>{
+        const st={}; ins.forEach((k,j)=>st[k]=r[j]); const o=sec.f(st);
+        return `<tr data-key="${r.join('')}">${r.map(v=>`<td>${v}</td>`).join('')}${outs.map(k=>`<td class="out">${o[k]}</td>`).join('')}</tr>`;
+      }).join('')}</tbody></table>`;
+    const two = ins.length===2, three = ins.length===3;
+    const btns = ins.map((k,j)=>{
+      const y = three ? [35,80,125][j] : two ? (j===0?45:105) : 75;
+      let lab, left = '';
+      if(three){ lab = `<div class="inlabel" style="left:0;width:32px;top:${y-10}px">${k}</div>`; left = 'left:36px;'; }
+      else if(two && j===1) lab = `<div class="inlabel" style="top:${y+26}px">${k}</div>`;
+      else lab = `<div class="inlabel" style="top:${y-42}px">${k}</div>`;
+      return `${lab}<button class="btn" data-sec="${sec.id}" data-in="${k}" style="${left}top:${y-22}px" aria-label="入力${k}">0</button>`;
+    }).join('');
+    return `<details ${i===0?'open':''} id="sec-${sec.id}">
+      <summary>${ICONS[sec.id]}<span>${sec.title}</span>
+        <span class="toggle"><span class="t">解説とスイッチ回路を表示する</span><span class="chev">▼</span></span></summary>
+      <div class="body">
+        <div>
+          <p class="ctitle">${sec.ctitle}</p>
+          <div class="circuit"></div>
+          <div class="gate"${three?' style="height:160px"':''}><div class="gsvg"></div>${btns}</div>
+        </div>
+        <div class="info"><p>${sec.desc}</p>${table}<div class="now"></div></div>
+        <p class="note">※ <span class="chip">0</span> の入力ボタンを押すと，出力の確認ができます。</p>
+      </div>
+    </details>`;
+  }).join('');
+  SECTIONS.forEach(update);
+}
+
+function update(sec){
+  const root = document.getElementById('sec-'+sec.id);
+  if(sec.custom) return add4Update(sec, root);
+  const s = sec.state, out = sec.f(s);
+  root.querySelector('.circuit').innerHTML = sec.circuit(s);
+  root.querySelector('.gsvg').innerHTML = gateSVG(sec.id, s, out);
+  root.querySelectorAll('.btn').forEach(b=>{
+    const v = s[b.dataset.in]; b.textContent = v; b.classList.toggle('one', v===1);
+  });
+  const key = sec.inputs.map(k=>s[k]).join('');
+  root.querySelectorAll('tbody tr').forEach(tr=>tr.classList.toggle('hit', tr.dataset.key===key));
+  const v = x => `<span class="${x?'v1':''}">${x}</span>`;
+  let txt = sec.inputs.map(k=>`${k}=${v(s[k])}`).join('，') + ' → ' + sec.outputs.map(k=>`${k}=${v(out[k])}`).join('，');
+  if(sec.id==='half' || sec.id==='half2') txt += `<br>（2進数で ${s.A} + ${s.B} = ${out.C}${out.S}）`;
+  if(sec.id==='hsub') txt += out.Bo ? `<br>（${s.A} − ${s.B} は引けないので，上の桁から1借りて 10 − 1 = ${out.D}）` : `<br>（${s.A} − ${s.B} = ${out.D}）`;
+  if(sec.id==='full') txt += `<br>（2進数で ${s.A} + ${s.B} + ${s.Ci} = ${out.Co}${out.S}）`;
+  root.querySelector('.now').innerHTML = 'いまの状態：' + txt;
+}
+
+document.addEventListener('click', e=>{
+  const b = e.target.closest('.btn'); if(!b) return;
+  const sec = SECTIONS.find(x=>x.id===b.dataset.sec);
+  sec.state[b.dataset.in] ^= 1;
+  update(sec);
+});
+
+build();
+</script>
+</body>
+</html>
